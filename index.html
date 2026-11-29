@@ -1135,22 +1135,36 @@ function queuePurchaseNotices(){
   showNextPurchaseNotice();
 }
 
+
 function showNextPurchaseNotice(){
   if(activePurchaseNoticeId!==null||!purchaseNoticeQueue.length||!can('notifications'))return;
 
   const id=purchaseNoticeQueue.shift();
-  const item=items.find(entry=>String(entry.id)===String(id);
+  const item=items.find(entry=>String(entry.id)===String(id));
 
   if(!item){
     queuedPurchaseIds.delete(id);
     showNextPurchaseNotice();
     return;
   }
+
   if(item.purchasePurchased){
     queuedPurchaseIds.delete(id);
     showNextPurchaseNotice();
     return;
   }
+
+  activePurchaseNoticeId=id;
+  const threshold=Number(item.purchaseThreshold);
+
+  document.getElementById('purchaseNoticeBody').textContent=
+    'موجودی ماده «'+item.name+'» به '+Number(item.stock).toLocaleString('fa-IR')+' '+item.unit+
+    ' رسیده است. حد هشدار خرید شما '+threshold.toLocaleString('fa-IR')+' '+(item.purchaseUnit||item.unit)+
+    ' تعیین شده است. این ماده نیاز به خرید دارد.';
+
+  document.getElementById('purchaseNoticeBg').classList.add('show');
+}
+
 
   activePurchaseNoticeId=id;
   const threshold=Number(item.purchaseThreshold);
