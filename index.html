@@ -378,13 +378,8 @@ async function sendToServer(payload) {
       }
 
     } else if (payload.action === 'adjust') {
-      const item = items.find(
-        item => String(item.id) === String(payload.id)
-      );
-
-      if (item) {
-        item.stock = Number(result.stock);
-      }
+  // موجودی روی صفحه قبلاً به‌صورت فوری تغییر کرده است.
+  // پاسخ سرور نباید مقدار جدیدتر صفحه را بازنویسی کند.
 
     } else if (payload.action === 'delete') {
       const ids = new Set((payload.ids || []).map(String));
@@ -573,53 +568,76 @@ async function saveItem() {
 }
 
 
+
 async function adjustStock(id, delta) {
   if (locked) return showToast('تغییرات قفل است');
 
+  const key = String(id);
+
   const item = items.find(
-    item => String(item.id) === String(id)
+    item => String(item.id) === key
   );
 
   if (!item) return;
 
-  const oldStock = Number(item.stock) || 0;
   const change = Number(delta);
-  const newStock = Math.round((oldStock + change) * 1000000) / 1000000;
+  const oldStock = Number(item.stock) || 0;
+
+  const newStock = Math.round(
+    (oldStock + change) * 1000000
+  ) / 1000000;
 
   if (newStock < 0) {
     return showToast('موجودی نمی‌تواند منفی شود');
   }
 
-  // تغییر فوری موجودی روی صفحه
+  // تغییر فوری روی صفحه
   item.stock = newStock;
 
   saveLocalBackup();
   renderItems();
 
-  // ارسال تغییر به سرور
-  const success = await sendToServer({
-    action: 'adjust',
-    id,
-    delta: change
+  // صف جداگانه برای هر ماده
+  window.stockQueues = window.stockQueues || Object.create(null);
+
+  const previous = window.stockQueues[key] || Promise.resolve();
+
+  const current = previous.then(async () => {
+    const success = await sendToServer({
+      action: 'adjust',
+      id,
+      delta: change
+    });
+
+    // در صورت خطا، فقط همین تغییر برگردانده شود
+    if (!success) {
+      const currentItem = items.find(
+        item => String(item.id) === key
+      );
+
+      if (currentItem) {
+        currentItem.stock = Math.max(
+          0,
+          Math.round(
+            (Number(currentItem.stock) - change) * 1000000
+          ) / 1000000
+        );
+
+        saveLocalBackup();
+        renderItems();
+      }
+    }
   });
 
-  // در صورت خطا، تغییر را برگردان
-  if (!success) {
-    const currentItem = items.find(
-      item => String(item.id) === String(id)
-    );
+  window.stockQueues[key] = current;
 
-    if (currentItem) {
-      currentItem.stock = Math.max(
-        0,
-        Number(currentItem.stock) - change
-      );
+  current.then(() => {
+    if (window.stockQueues[key] === current) {
+      delete window.stockQueues[key];
     }
-
-    saveLocalBackup();
-    renderItems();
-  }
+  });
 }
+
 
 
 function toggleDeleteMode() {
