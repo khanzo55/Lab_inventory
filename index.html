@@ -1252,10 +1252,16 @@ card.innerHTML = `
 
     const alertButton = card.querySelector('.purchase-alert-button');
 
-    alertButton.onclick = event => {
-      event.stopPropagation();
-      openPurchaseModal(item.id);
-    };
+  
+const alertButton = card.querySelector('.purchase-alert-button');
+
+if (alertButton) {
+  alertButton.onclick = event => {
+    event.stopPropagation();
+    openPurchaseModal(item.id);
+  };
+}
+
 
     const minus = card.querySelector('[data-action="minus"]');
     const plus = card.querySelector('[data-action="plus"]');
