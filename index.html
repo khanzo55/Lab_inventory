@@ -1,4 +1,10 @@
 
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -378,13 +384,8 @@ async function sendToServer(payload) {
       }
 
     } else if (payload.action === 'adjust') {
-      const item = items.find(
-        item => String(item.id) === String(payload.id)
-      );
-
-      if (item) {
-        item.stock = Number(result.stock);
-      }
+  // موجودی روی صفحه قبلاً به‌صورت فوری تغییر کرده است.
+  // پاسخ سرور نباید مقدار جدیدتر صفحه را بازنویسی کند.
 
     } else if (payload.action === 'delete') {
       const ids = new Set((payload.ids || []).map(String));
@@ -572,10 +573,78 @@ async function saveItem() {
   }
 }
 
+
+
 async function adjustStock(id, delta) {
   if (locked) return showToast('تغییرات قفل است');
-  await sendToServer({ action: 'adjust', id, delta });
+
+  const key = String(id);
+
+  const item = items.find(
+    item => String(item.id) === key
+  );
+
+  if (!item) return;
+
+  const change = Number(delta);
+  const oldStock = Number(item.stock) || 0;
+
+  const newStock = Math.round(
+    (oldStock + change) * 1000000
+  ) / 1000000;
+
+  if (newStock < 0) {
+    return showToast('موجودی نمی‌تواند منفی شود');
+  }
+
+  // تغییر فوری روی صفحه
+  item.stock = newStock;
+
+  saveLocalBackup();
+  renderItems();
+
+  // صف جداگانه برای هر ماده
+  window.stockQueues = window.stockQueues || Object.create(null);
+
+  const previous = window.stockQueues[key] || Promise.resolve();
+
+  const current = previous.then(async () => {
+    const success = await sendToServer({
+      action: 'adjust',
+      id,
+      delta: change
+    });
+
+    // در صورت خطا، فقط همین تغییر برگردانده شود
+    if (!success) {
+      const currentItem = items.find(
+        item => String(item.id) === key
+      );
+
+      if (currentItem) {
+        currentItem.stock = Math.max(
+          0,
+          Math.round(
+            (Number(currentItem.stock) - change) * 1000000
+          ) / 1000000
+        );
+
+        saveLocalBackup();
+        renderItems();
+      }
+    }
+  });
+
+  window.stockQueues[key] = current;
+
+  current.then(() => {
+    if (window.stockQueues[key] === current) {
+      delete window.stockQueues[key];
+    }
+  });
 }
+
+
 
 function toggleDeleteMode() {
   if (locked) {
@@ -714,3 +783,9 @@ initialize();
 </script>
 </body>
 </html>
+Context window full
+Start a new chat with an automatic summary of this conversation, or upgrade to continue here with more context available in every chat.
+
+
+
+
