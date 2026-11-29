@@ -1248,7 +1248,7 @@ card.innerHTML = `
           <button title="افزایش موجودی" data-action="plus">+</button>
         </div>
       ` : ''}
-    `;}
+    `;
 
 const alertButton = card.querySelector('.purchase-alert-button');
 
@@ -1256,7 +1256,7 @@ if (alertButton) {
   alertButton.onclick = event => {
     event.stopPropagation();
     openPurchaseModal(item.id);
-  };
+  ;}
 }
 
 
