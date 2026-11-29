@@ -10,7 +10,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f4f7fb;color:#263445;font-family:Tahoma,Arial,sans-serif}
 
-header{background:#dceeff;padding:22px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px #0000000c}
+/* سربرگ؛ کمی بزرگ‌تر از قبل */
+header{background:#dceeff;padding:26px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px #0000000c}
 header h1{font-size:22px;margin:0;color:#24577f}
 .menu-wrap{position:relative}
 
@@ -29,11 +30,11 @@ header h1{font-size:22px;margin:0;color:#24577f}
 .status{font-size:12px;color:#738397;margin:0 2px 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}
 
-/* کارت‌های مواد با رنگ آبی هماهنگ با سربرگ */
+/* کارت‌های مواد با حاشیه آبی تیره‌تر */
 .card{
   background:#eaf5ff;
   min-height:145px;
-  border:1px solid #d5e9f8;
+  border:1.5px solid #8bbde5;
   border-radius:15px;
   padding:13px;
   padding-top:39px;
@@ -42,10 +43,10 @@ header h1{font-size:22px;margin:0;color:#24577f}
   position:relative;
   overflow:hidden
 }
-.card:hover{background:#dceeff;border-color:#b8dcfa;transform:translateY(-2px)}
+.card:hover{background:#dceeff;border-color:#579bd4;transform:translateY(-2px)}
 .card.selected{background:#fff0f0;border:2px solid #e35b5b}
-.card.purchase-done{background:#effaf2;border-color:#b9e5c4}
-.card.purchase-done:hover{background:#e4f6e9;border-color:#a6dcb5}
+.card.purchase-done{background:#effaf2;border-color:#72bd85}
+.card.purchase-done:hover{background:#e4f6e9;border-color:#439b5b}
 .card h3{font-size:14px;margin:0 0 12px;line-height:1.8;overflow-wrap:anywhere}
 .stock{font-size:20px;font-weight:bold;color:#286b9e;direction:ltr;text-align:right}
 .unit{color:#7c8b99;font-size:12px;margin-top:4px}
@@ -144,7 +145,7 @@ header h1{font-size:22px;margin:0;color:#24577f}
   overflow-wrap:anywhere;
 }
 
-/* ظروف آزمایشگاهی زیر نوشته سازنده */
+/* ظروف آزمایشگاهی؛ طرح قبلی بدون تغییر */
 .lab-decoration{
   display:block;
   position:relative;
@@ -158,7 +159,6 @@ header h1{font-size:22px;margin:0;color:#24577f}
   opacity:.95;
 }
 
-/* نوشته سازنده دقیقاً زیر دکمه ثبت‌نام */
 .login-footer{
   position:relative;
   bottom:auto;
@@ -221,7 +221,7 @@ body.authenticated #authScreen{display:none}
 .admin-status{font-size:11px;color:#7a8b9b;margin-top:8px;line-height:2}
 .admin-permission-title{margin-top:13px;font-size:12px;color:#24577f;font-weight:bold}
 
-/* پنل کناری هماهنگ با طراحی سایت */
+/* پنل کناری */
 .side-panel-overlay{
   position:fixed;
   inset:0;
@@ -280,14 +280,9 @@ body.authenticated #authScreen{display:none}
   transition:.2s;
 }
 
-.side-panel-close:hover{
-  background:#cfe7fb;
-}
+.side-panel-close:hover{background:#cfe7fb}
 
-.side-panel-content{
-  padding:12px 14px 18px;
-  flex:1;
-}
+.side-panel-content{padding:12px 14px 18px;flex:1}
 
 .side-panel-title{
   color:#91a2b3;
@@ -315,14 +310,8 @@ body.authenticated #authScreen{display:none}
   transition:background .2s,color .2s;
 }
 
-.side-panel-item:hover{
-  background:#edf6ff;
-  color:#2679b7;
-}
-
-.side-panel-item:active{
-  background:#dceeff;
-}
+.side-panel-item:hover{background:#edf6ff;color:#2679b7}
+.side-panel-item:active{background:#dceeff}
 
 .side-panel-footer{
   padding:14px;
@@ -330,14 +319,37 @@ body.authenticated #authScreen{display:none}
   background:#fbfdff;
 }
 
-.side-panel-item.logout{
-  color:#c65a5a;
-}
+.side-panel-item.logout{color:#c65a5a}
+.side-panel-item.logout:hover{background:#fff0f0;color:#b83f3f}
 
-.side-panel-item.logout:hover{
-  background:#fff0f0;
-  color:#b83f3f;
+/* پنجره کاربرد سریع */
+.quick-step-modal{max-width:360px}
+.quick-step-description{
+  color:#718397;
+  font-size:12px;
+  line-height:2;
+  margin:-7px 0 17px;
 }
+.quick-step-current{
+  padding:11px 13px;
+  border-radius:10px;
+  background:#edf6ff;
+  color:#24577f;
+  font-size:13px;
+  margin-bottom:15px;
+}
+.quick-step-current strong{font-size:16px}
+.quick-step-actions{display:flex;gap:9px;margin-top:17px}
+.quick-step-actions button{
+  flex:1;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  font-family:inherit;
+  cursor:pointer;
+}
+.quick-step-save{background:#438fc9;color:white}
+.quick-step-cancel{background:#edf1f5;color:#445}
 
 @media(max-width:450px){
   #authScreen{
@@ -442,7 +454,7 @@ body.authenticated #authScreen{display:none}
     <div class="side-panel-title">مدیریت انبار</div>
 
     <button class="side-panel-item" onclick="closeSidePanel(); setStockStep()">
-      تنظیم مقدار افزایش و کاهش موجودی
+      کاربرد سریع
     </button>
 
     <button class="side-panel-item" onclick="closeSidePanel(); toggleDeleteMode()">
@@ -544,6 +556,39 @@ body.authenticated #authScreen{display:none}
       </select>
     </div>
     <button class="purchase-save" id="purchaseSaveButton" onclick="savePurchaseAlert()">ذخیره</button>
+  </div>
+</div>
+
+<!-- پنجره کاربرد سریع -->
+<div class="modal-bg" id="stockStepModalBg" onclick="stockStepBackdrop(event)">
+  <div class="modal quick-step-modal">
+    <h2>کاربرد سریع</h2>
+    <p class="quick-step-description">
+      مقدار افزایش یا کاهش موجودی را انتخاب کنید. با انتخاب این مقدار، دکمه‌های مثبت و منفی کارت مواد با همین گام کار می‌کنند.
+    </p>
+
+    <div class="quick-step-current">
+      مقدار فعلی: <strong id="currentStockStep">۱</strong>
+    </div>
+
+    <div class="field">
+      <label for="stockStepSelect">انتخاب مقدار</label>
+      <select id="stockStepSelect">
+        <option value="0.01">۰٫۰۱</option>
+        <option value="0.1">۰٫۱</option>
+        <option value="0.5">۰٫۵</option>
+        <option value="1">۱</option>
+        <option value="5">۵</option>
+        <option value="10">۱۰</option>
+        <option value="50">۵۰</option>
+        <option value="100">۱۰۰</option>
+      </select>
+    </div>
+
+    <div class="quick-step-actions">
+      <button class="quick-step-cancel" onclick="closeStockStepModal()">انصراف</button>
+      <button class="quick-step-save" onclick="saveStockStep()">ذخیره</button>
+    </div>
   </div>
 </div>
 
@@ -738,6 +783,7 @@ function logout(){
   document.getElementById('adminPanelBg').classList.remove('show');
   document.getElementById('modalBg').classList.remove('show');
   document.getElementById('purchaseModalBg').classList.remove('show');
+  document.getElementById('stockStepModalBg').classList.remove('show');
   document.getElementById('deleteBar').classList.remove('show');
 
   document.body.classList.remove('authenticated');
@@ -916,21 +962,39 @@ async function sendToServer(payload){
   }
 }
 
-/* تنظیم گام موجودی */
+/* تنظیم مقدار کاربرد سریع */
 function setStockStep(){
-  const options=[0.01,0.1,0.5,1,5,10,50,100];
-  const selected=prompt('مقدار افزایش و کاهش را وارد کن:\n0.01 ، 0.1 ، 0.5 ، 1 ، 5 ، 10 ، 50 ، 100',String(stockStep));
-  if(selected===null)return;
+  const select=document.getElementById('stockStepSelect');
+  const current=document.getElementById('currentStockStep');
 
-  const value=Number(selected.trim());
+  select.value=String(stockStep);
+  current.textContent=Number(stockStep).toLocaleString('fa-IR');
+
+  document.getElementById('stockStepModalBg').classList.add('show');
+}
+
+function closeStockStepModal(){
+  document.getElementById('stockStepModalBg').classList.remove('show');
+}
+
+function stockStepBackdrop(event){
+  if(event.target.id==='stockStepModalBg')closeStockStepModal();
+}
+
+function saveStockStep(){
+  const value=Number(document.getElementById('stockStepSelect').value);
+  const options=[0.01,0.1,0.5,1,5,10,50,100];
+
   if(!options.includes(value)){
-    showToast('عدد انتخاب‌شده معتبر نیست');
+    showToast('مقدار انتخاب‌شده معتبر نیست');
     return;
   }
 
   stockStep=value;
   localStorage.setItem('lab_stock_step',String(value));
-  showToast('مقدار افزایش و کاهش تغییر کرد');
+
+  closeStockStepModal();
+  showToast('مقدار کاربرد سریع ذخیره شد');
 }
 
 function escapeHTML(value){
@@ -1075,7 +1139,7 @@ function showNextPurchaseNotice(){
   if(activePurchaseNoticeId!==null||!purchaseNoticeQueue.length||!can('notifications'))return;
 
   const id=purchaseNoticeQueue.shift();
-  const item=items.find(entry=>String(entry.id)===String(id));
+  const item=items.find(entry=>String(entry.id)===String(id);
 
   if(!item){
     queuedPurchaseIds.delete(id);
