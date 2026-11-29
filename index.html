@@ -230,7 +230,7 @@ function pollResult(requestId) {
           activeScript = null;
           poll();
         }
-      }, 600);
+      }, 1000);
     }
 
     poll();
@@ -343,17 +343,77 @@ async function loadFromServer() {
   return items;
 }
 
+
 async function sendToServer(payload) {
   try {
-    await apiRequest({ ...payload, token: getToken() });
-    await loadFromServer();
+    const result = await apiRequest({
+      ...payload,
+      token: getToken()
+    });
+
+    if (payload.action === 'add') {
+      if (!result.id) {
+        throw new Error('شناسه ماده از سرور دریافت نشد');
+      }
+
+      const newItem = {
+        ...normalizeItem(payload.item || {}),
+        id: String(result.id)
+      };
+
+      items.push(newItem);
+
+    } else if (payload.action === 'save') {
+      const index = items.findIndex(
+        item => String(item.id) === String(payload.id)
+      );
+
+      if (index !== -1) {
+        items[index] = {
+          ...items[index],
+          ...normalizeItem(payload.item || {}),
+          id: String(payload.id),
+          stock: Number(result.stock)
+        };
+      }
+
+    } else if (payload.action === 'adjust') {
+      const item = items.find(
+        item => String(item.id) === String(payload.id)
+      );
+
+      if (item) {
+        item.stock = Number(result.stock);
+      }
+
+    } else if (payload.action === 'delete') {
+      const ids = new Set((payload.ids || []).map(String));
+
+      items = items.filter(
+        item => !ids.has(String(item.id))
+      );
+
+    } else if (payload.action === 'import') {
+      await loadFromServer();
+      return true;
+    }
+
+    lastServerUpdate = Date.now();
+
+    saveLocalBackup();
+    renderItems();
+
+    setStatus('اتصال برقرار است · ' + items.length + ' ماده');
+
     return true;
+
   } catch (error) {
     console.error('خطا در ارسال اطلاعات:', error);
     showToast(error.message || 'عملیات ناموفق بود');
     return false;
   }
 }
+
 
 function toggleMenu() {
   document.getElementById('menu').classList.toggle('show');
@@ -644,7 +704,7 @@ setInterval(async () => {
   } finally {
     loading = false;
   }
-}, 5000);
+}, 15000);
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && getToken()) refreshData();
