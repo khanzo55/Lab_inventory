@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -9,34 +8,19 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f7fb;color:#263445;font-family:Tahoma,Arial,sans-serif}
-.login-footer{text-align:center;margin-top:25px;padding:12px;color:#8da4ba;font-size:13px;font-family:Arial,sans-serif;letter-spacing:.5px;direction:ltr}
 
 header{background:#dceeff;padding:22px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px #0000000c}
 header h1{font-size:22px;margin:0;color:#24577f}
 .menu-wrap{position:relative}
 
 .menu-button{
-  width:43px;
-  height:43px;
-  border:none;
-  border-radius:14px;
-  background:#edf6ff;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  cursor:pointer;
-  transition:.2s;
+  width:43px;height:43px;border:none;border-radius:14px;
+  background:#edf6ff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;
+  cursor:pointer;transition:.2s
 }
 .menu-button:hover{background:#cfe7fb}
-.menu-button span{
-  display:block;
-  width:21px;
-  height:2.5px;
-  border-radius:10px;
-  background:#286b9e;
-}
+.menu-button span{display:block;width:21px;height:2.5px;border-radius:10px;background:#286b9e}
 
 .container{max-width:1050px;margin:auto;padding:18px;padding-bottom:110px}
 .search{width:100%;border:1px solid #d9e2ec;border-radius:13px;padding:14px;font-family:inherit;font-size:14px;outline:none;background:white;margin-bottom:16px}
@@ -81,14 +65,104 @@ header h1{font-size:22px;margin:0;color:#24577f}
 #toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#263445;color:white;padding:11px 18px;border-radius:20px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10000;white-space:nowrap}
 #toast.show{opacity:1}
 
-#authScreen{max-width:410px;margin:65px auto;padding:25px;background:white;border:1px solid #e5ebf1;border-radius:18px;box-shadow:0 5px 25px #0000000a}
-#authScreen h2{text-align:center;color:#24577f;font-size:21px;margin:5px 0 22px}
-#authScreen input{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #dce4ec;border-radius:10px;font-family:Tahoma;font-size:14px;outline:none}
-#authScreen button{width:100%;padding:13px;border:0;border-radius:10px;background:#438fc9;color:white;font-family:Tahoma;cursor:pointer;margin-top:8px}
+/* پنل ورود و ثبت‌نام */
+#authScreen{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  max-width:410px;
+  min-height:490px;
+  margin:65px auto;
+  padding:25px 25px 155px;
+  background:white;
+  border:1px solid #e5ebf1;
+  border-radius:20px;
+  box-shadow:0 5px 25px #0000000a;
+}
+
+#authScreen h2{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  color:#24577f;
+  font-size:21px;
+  margin:5px 0 22px;
+}
+
+#authScreen input{
+  position:relative;
+  z-index:2;
+  width:100%;
+  padding:13px;
+  margin:7px 0 13px;
+  border:1px solid #dce4ec;
+  border-radius:10px;
+  font-family:Tahoma;
+  font-size:14px;
+  outline:none;
+}
+
+#authScreen button{
+  position:relative;
+  z-index:2;
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:10px;
+  background:#438fc9;
+  color:white;
+  font-family:Tahoma;
+  cursor:pointer;
+  margin-top:8px;
+}
+
 #authScreen button:disabled{opacity:.6;cursor:wait}
 #authScreen .secondary{background:#edf4fa;color:#24577f}
-#authMessage{text-align:center;font-size:12px;color:#63788c;line-height:2;margin-top:14px;overflow-wrap:anywhere}
-body:not(.authenticated) header,body:not(.authenticated) main,body:not(.authenticated) .add-button,body:not(.authenticated) .delete-bar{display:none!important}
+
+#authMessage{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  font-size:12px;
+  color:#63788c;
+  line-height:2;
+  margin-top:14px;
+  overflow-wrap:anywhere;
+}
+
+/* تصویر ظروف آزمایشگاهی در پایین پنل */
+.lab-decoration{
+  position:absolute;
+  right:10px;
+  bottom:5px;
+  width:145px;
+  height:145px;
+  z-index:1;
+  pointer-events:none;
+  opacity:.95;
+}
+
+/* نوشته سازنده */
+.login-footer{
+  position:absolute;
+  bottom:24px;
+  left:15px;
+  width:calc(100% - 165px);
+  text-align:center;
+  padding:10px 5px;
+  color:#8da4ba;
+  font-size:12px;
+  font-family:Arial,sans-serif;
+  letter-spacing:.5px;
+  direction:ltr;
+  z-index:2;
+}
+
+body:not(.authenticated) header,
+body:not(.authenticated) main,
+body:not(.authenticated) .add-button,
+body:not(.authenticated) .delete-bar{display:none!important}
+
 body.authenticated #authScreen{display:none}
 
 .purchase-modal{max-width:390px}
@@ -130,7 +204,7 @@ body.authenticated #authScreen{display:none}
 .admin-status{font-size:11px;color:#7a8b9b;margin-top:8px;line-height:2}
 .admin-permission-title{margin-top:13px;font-size:12px;color:#24577f;font-weight:bold}
 
-/* پنل کناری تنظیمات */
+/* پنل کناری هماهنگ با طراحی سایت */
 .side-panel-overlay{
   position:fixed;
   inset:0;
@@ -160,61 +234,114 @@ body.authenticated #authScreen{display:none}
   flex-direction:column;
   overflow-y:auto;
 }
+
 .side-panel.show{transform:translateX(0)}
 
 .side-panel-header{
-  padding:23px 20px;
+  padding:22px 20px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid #edf2f7;
-  background:#f7fbff;
+  border-bottom:1px solid #e5eef6;
+  background:linear-gradient(135deg,#eaf5ff,#f7fbff);
 }
-.side-panel-header strong{font-size:17px;color:#28577e}
+
+.side-panel-header strong{
+  font-size:16px;
+  color:#24577f;
+}
+
 .side-panel-close{
   border:none;
-  background:#eaf3fb;
+  background:#e1effb;
   color:#397caf;
-  width:34px;
-  height:34px;
-  border-radius:10px;
+  width:35px;
+  height:35px;
+  border-radius:11px;
   font-size:21px;
   cursor:pointer;
+  transition:.2s;
 }
-.side-panel-content{padding:15px;flex:1}
-.side-panel-title{color:#91a2b3;font-size:11px;font-weight:bold;margin:18px 8px 9px}
+
+.side-panel-close:hover{
+  background:#cfe7fb;
+}
+
+.side-panel-content{
+  padding:12px 14px 18px;
+  flex:1;
+}
+
+.side-panel-title{
+  color:#91a2b3;
+  font-size:11px;
+  font-weight:bold;
+  margin:20px 8px 9px;
+  padding-bottom:9px;
+  border-bottom:1px solid #edf2f7;
+}
+
 .side-panel-item{
   width:100%;
+  min-height:45px;
   border:none;
   background:transparent;
   color:#43586d;
   display:flex;
   align-items:center;
-  gap:12px;
-  padding:13px 12px;
-  border-radius:11px;
+  padding:12px 14px;
+  border-radius:10px;
   font-family:inherit;
   font-size:13px;
   text-align:right;
   cursor:pointer;
-  transition:.2s;
+  transition:background .2s,color .2s;
 }
-.side-panel-item:hover{background:#edf6ff;color:#2679b7}
-.side-panel-icon{
-  width:32px;
-  height:32px;
-  border-radius:9px;
-  background:#edf5fc;
-  color:#438fc9;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:16px;
-  flex-shrink:0;
+
+.side-panel-item:hover{
+  background:#edf6ff;
+  color:#2679b7;
 }
-.side-panel-footer{padding:15px;border-top:1px solid #edf2f7}
-.side-panel-item.logout{color:#c65a5a}
-.side-panel-item.logout .side-panel-icon{background:#fff0f0;color:#c65a5a}
+
+.side-panel-item:active{
+  background:#dceeff;
+}
+
+.side-panel-footer{
+  padding:14px;
+  border-top:1px solid #e8eff5;
+  background:#fbfdff;
+}
+
+.side-panel-item.logout{
+  color:#c65a5a;
+}
+
+.side-panel-item.logout:hover{
+  background:#fff0f0;
+  color:#b83f3f;
+}
+
+@media(max-width:450px){
+  #authScreen{
+    margin:35px 14px;
+    min-height:470px;
+    padding:22px 20px 145px;
+  }
+
+  .lab-decoration{
+    width:120px;
+    height:120px;
+    right:5px;
+  }
+
+  .login-footer{
+    width:calc(100% - 135px);
+    left:8px;
+    bottom:20px;
+    font-size:11px;
+  }
+}
 
 @media(max-width:420px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -225,15 +352,52 @@ body.authenticated #authScreen{display:none}
 <body>
 
 <div id="authScreen">
+
+  <svg class="lab-decoration" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="glassColor" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#eaf6ff"/>
+        <stop offset="100%" stop-color="#b9ddf6"/>
+      </linearGradient>
+      <linearGradient id="liquidColor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#83c5ed"/>
+        <stop offset="100%" stop-color="#438fc9"/>
+      </linearGradient>
+    </defs>
+
+    <path d="M37 20 L57 20 L57 62 L79 111 Q84 127 68 132 L27 132 Q11 127 17 111 L37 62 Z" fill="url(#glassColor)" stroke="#438fc9" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M25 94 Q45 86 70 94 L79 113 Q83 126 67 129 L28 129 Q14 126 18 113 Z" fill="url(#liquidColor)" opacity=".85"/>
+    <path d="M37 20 L57 20" stroke="#438fc9" stroke-width="5" stroke-linecap="round"/>
+    <path d="M29 105 Q43 98 64 105" stroke="#ffffff" stroke-width="2" fill="none" opacity=".7"/>
+
+    <path d="M112 23 L135 23 L135 85 Q135 104 123 104 Q111 104 111 85 Z" fill="url(#glassColor)" stroke="#438fc9" stroke-width="3"/>
+    <path d="M112 70 L134 70 L134 87 Q134 101 123 101 Q112 101 112 87 Z" fill="url(#liquidColor)"/>
+    <path d="M110 23 L137 23" stroke="#438fc9" stroke-width="5" stroke-linecap="round"/>
+
+    <circle cx="45" cy="111" r="4" fill="#ffffff" opacity=".8"/>
+    <circle cx="57" cy="119" r="2.5" fill="#ffffff" opacity=".8"/>
+    <circle cx="122" cy="83" r="3" fill="#ffffff" opacity=".8"/>
+
+    <circle cx="91" cy="42" r="4" fill="#83c5ed"/>
+    <circle cx="151" cy="59" r="3" fill="#83c5ed"/>
+    <circle cx="94" cy="121" r="3" fill="#438fc9" opacity=".6"/>
+    <path d="M91 31 Q83 40 91 47 Q99 40 91 31Z" fill="#83c5ed" opacity=".8"/>
+  </svg>
+
   <h2 id="authTitle">ورود به آزمایشگاه</h2>
+
   <div id="registerFields" style="display:none">
     <input id="authName" placeholder="نام و نام خانوادگی" autocomplete="name">
   </div>
+
   <input id="authUsername" placeholder="نام کاربری" autocomplete="username">
   <input id="authPassword" type="password" placeholder="رمز عبور" autocomplete="current-password">
+
   <button id="authSubmitButton" onclick="submitAuth()">ورود</button>
   <button class="secondary" id="switchAuth" onclick="switchAuthMode()">ساخت حساب کاربری جدید</button>
+
   <div id="authMessage"></div>
+
   <div class="login-footer">Created by Ashkan</div>
 </div>
 
@@ -260,39 +424,32 @@ body.authenticated #authScreen{display:none}
     <div class="side-panel-title">مدیریت انبار</div>
 
     <button class="side-panel-item" onclick="closeSidePanel(); setStockStep()">
-      <span class="side-panel-icon">↕</span>
       تنظیم مقدار افزایش و کاهش موجودی
     </button>
 
     <button class="side-panel-item" onclick="closeSidePanel(); toggleDeleteMode()">
-      <span class="side-panel-icon">⌫</span>
       انتخاب برای حذف
     </button>
 
     <button class="side-panel-item" onclick="closeSidePanel(); backupData()">
-      <span class="side-panel-icon">↓</span>
       پشتیبان‌گیری
     </button>
 
     <button class="side-panel-item" onclick="closeSidePanel(); document.getElementById('restoreFile').click()">
-      <span class="side-panel-icon">↑</span>
       بازیابی پشتیبان
     </button>
 
     <button class="side-panel-item" onclick="closeSidePanel(); refreshData()">
-      <span class="side-panel-icon">⟳</span>
       به‌روزرسانی اطلاعات
     </button>
 
     <div class="side-panel-title">حساب کاربری</div>
 
     <button class="side-panel-item" onclick="closeSidePanel(); toggleLock()" id="sideLockButton">
-      <span class="side-panel-icon">♙</span>
       قفل تغییرات
     </button>
 
     <button class="side-panel-item" id="requestAdminMenuButton" style="display:none" onclick="closeSidePanel(); requestAdminAccess()">
-      <span class="side-panel-icon">♔</span>
       درخواست دسترسی ادمین
     </button>
 
@@ -301,14 +458,12 @@ body.authenticated #authScreen{display:none}
     </div>
 
     <button class="side-panel-item" id="adminPanelMenuButton" style="display:none" onclick="closeSidePanel(); openAdminPanel()">
-      <span class="side-panel-icon">⚙</span>
       پنل مدیریت
     </button>
   </div>
 
   <div class="side-panel-footer">
     <button class="side-panel-item logout" onclick="closeSidePanel(); logout()">
-      <span class="side-panel-icon">⇥</span>
       خروج از حساب
     </button>
   </div>
@@ -448,7 +603,8 @@ function can(permission){return isAdmin()||currentPermissions[permission]===true
 function updateLockState(){
   globalLocked=!!systemSettings.globalLock&&!isAdmin();
   locked=localLocked||globalLocked;
-  const button=document.getElementById('lockButton');
+
+  const button=document.getElementById('sideLockButton');
   if(button){
     button.textContent=localLocked?'باز کردن قفل تغییرات':'قفل تغییرات';
     button.disabled=globalLocked;
