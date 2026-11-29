@@ -5,18 +5,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>آزمایشگاه</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f7fb;color:#263445;font-family:Tahoma,Arial,sans-serif}
 .login-footer{text-align:center;margin-top:25px;padding:12px;color:#8da4ba;font-size:13px;font-family:Arial,sans-serif;letter-spacing:.5px;direction:ltr}
+
 header{background:#dceeff;padding:22px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px #0000000c}
 header h1{font-size:22px;margin:0;color:#24577f}
 .menu-wrap{position:relative}
-.menu-button{border:0;background:transparent;font-size:26px;cursor:pointer;color:#24577f}
-.menu{display:none;position:absolute;left:0;top:38px;width:225px;background:white;border-radius:12px;box-shadow:0 5px 20px #0002;z-index:20;overflow:hidden}
-.menu.show{display:block}
-.menu button{width:100%;padding:13px;border:0;background:white;text-align:right;font-family:inherit;cursor:pointer;color:#34495e}
-.menu button:hover{background:#eef6ff}
+
+.menu-button{
+  width:43px;
+  height:43px;
+  border:none;
+  border-radius:14px;
+  background:#edf6ff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  cursor:pointer;
+  transition:.2s;
+}
+.menu-button:hover{background:#cfe7fb}
+.menu-button span{
+  display:block;
+  width:21px;
+  height:2.5px;
+  border-radius:10px;
+  background:#286b9e;
+}
+
 .container{max-width:1050px;margin:auto;padding:18px;padding-bottom:110px}
 .search{width:100%;border:1px solid #d9e2ec;border-radius:13px;padding:14px;font-family:inherit;font-size:14px;outline:none;background:white;margin-bottom:16px}
 .search:focus,input:focus,select:focus{border-color:#65a9e8;box-shadow:0 0 0 3px #65a9e822}
@@ -34,6 +55,7 @@ header h1{font-size:22px;margin:0;color:#24577f}
 .quick-actions{display:flex;gap:6px;margin-top:10px}
 .quick-actions button{flex:1;border:1px solid #dce6ef;border-radius:8px;background:#f7fbff;padding:5px;cursor:pointer;font-size:15px}
 .quick-actions button:hover{background:#dceeff}
+
 .purchase-alert-button{position:absolute;top:9px;right:10px;width:25px;height:25px;border:0;border-radius:50%;background:#e65353;color:white;font-size:15px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #e6535340;z-index:2}
 .add-button{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:72px;height:48px;border-radius:30px;background:#438fc9;color:white;border:none;font-size:30px;cursor:pointer;box-shadow:0 4px 15px #438fc955;z-index:10}
 .delete-bar{display:none;position:fixed;bottom:24px;right:15px;left:15px;max-width:450px;margin:auto;background:white;padding:12px;border-radius:14px;box-shadow:0 3px 20px #0002;z-index:11;align-items:center;justify-content:space-between;gap:8px}
@@ -42,6 +64,7 @@ header h1{font-size:22px;margin:0;color:#24577f}
 .delete-confirm{background:#e45454;color:white}
 .cancel{background:#edf1f5;color:#445}
 .footer{text-align:center;color:#9aa6b2;font-size:11px;margin-top:35px;line-height:2}
+
 .modal-bg{display:none;position:fixed;inset:0;background:#17253666;z-index:30;align-items:center;justify-content:center;padding:15px}
 .modal-bg.show{display:flex}
 .modal{background:white;width:100%;max-width:420px;border-radius:17px;padding:20px;max-height:90vh;overflow-y:auto}
@@ -54,8 +77,10 @@ header h1{font-size:22px;margin:0;color:#24577f}
 .save{background:#438fc9;color:white}
 .close{background:#edf1f5;color:#445}
 .empty{text-align:center;color:#9aa6b2;padding:40px 10px;grid-column:1/-1}
-#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#263445;color:white;padding:11px 18px;border-radius:20px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:60;white-space:nowrap}
+
+#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#263445;color:white;padding:11px 18px;border-radius:20px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10000;white-space:nowrap}
 #toast.show{opacity:1}
+
 #authScreen{max-width:410px;margin:65px auto;padding:25px;background:white;border:1px solid #e5ebf1;border-radius:18px;box-shadow:0 5px 25px #0000000a}
 #authScreen h2{text-align:center;color:#24577f;font-size:21px;margin:5px 0 22px}
 #authScreen input{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #dce4ec;border-radius:10px;font-family:Tahoma;font-size:14px;outline:none}
@@ -65,6 +90,7 @@ header h1{font-size:22px;margin:0;color:#24577f}
 #authMessage{text-align:center;font-size:12px;color:#63788c;line-height:2;margin-top:14px;overflow-wrap:anywhere}
 body:not(.authenticated) header,body:not(.authenticated) main,body:not(.authenticated) .add-button,body:not(.authenticated) .delete-bar{display:none!important}
 body.authenticated #authScreen{display:none}
+
 .purchase-modal{max-width:390px}
 .purchase-modal h2{color:#24577f}
 .purchase-save{width:100%;padding:12px;border:0;border-radius:10px;background:#438fc9;color:white;font-family:inherit;cursor:pointer;margin-top:8px}
@@ -103,132 +129,99 @@ body.authenticated #authScreen{display:none}
 .admin-empty{text-align:center;color:#8495a5;padding:20px;font-size:13px}
 .admin-status{font-size:11px;color:#7a8b9b;margin-top:8px;line-height:2}
 .admin-permission-title{margin-top:13px;font-size:12px;color:#24577f;font-weight:bold}
-@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  /* پنل کناری تنظیمات */
-.side-panel-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(25, 45, 65, 0.35);
-  backdrop-filter: blur(3px);
-  z-index: 9998;
-  opacity: 0;
-  visibility: hidden;
-  transition: 0.3s ease;
-}
 
-.side-panel-overlay.show {
-  opacity: 1;
-  visibility: visible;
+/* پنل کناری تنظیمات */
+.side-panel-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(25,45,65,.35);
+  backdrop-filter:blur(3px);
+  z-index:9998;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s ease;
 }
+.side-panel-overlay.show{opacity:1;visibility:visible}
 
-.side-panel {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 310px;
-  max-width: 88%;
-  height: 100%;
-  background: #fff;
-  z-index: 9999;
-  box-shadow: -8px 0 30px rgba(30, 70, 110, 0.12);
-  transform: translateX(105%);
-  transition: transform 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
+.side-panel{
+  position:fixed;
+  top:0;
+  left:0;
+  right:auto;
+  width:310px;
+  max-width:88%;
+  height:100%;
+  background:#fff;
+  z-index:9999;
+  box-shadow:8px 0 30px rgba(30,70,110,.12);
+  transform:translateX(-105%);
+  transition:transform .3s ease;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
 }
+.side-panel.show{transform:translateX(0)}
 
-.side-panel.show {
-  transform: translateX(0);
+.side-panel-header{
+  padding:23px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #edf2f7;
+  background:#f7fbff;
 }
-
-.side-panel-header {
-  padding: 23px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #edf2f7;
-  background: #f7fbff;
+.side-panel-header strong{font-size:17px;color:#28577e}
+.side-panel-close{
+  border:none;
+  background:#eaf3fb;
+  color:#397caf;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  font-size:21px;
+  cursor:pointer;
 }
-
-.side-panel-header strong {
-  font-size: 17px;
-  color: #28577e;
+.side-panel-content{padding:15px;flex:1}
+.side-panel-title{color:#91a2b3;font-size:11px;font-weight:bold;margin:18px 8px 9px}
+.side-panel-item{
+  width:100%;
+  border:none;
+  background:transparent;
+  color:#43586d;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 12px;
+  border-radius:11px;
+  font-family:inherit;
+  font-size:13px;
+  text-align:right;
+  cursor:pointer;
+  transition:.2s;
 }
-
-.side-panel-close {
-  border: none;
-  background: #eaf3fb;
-  color: #397caf;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  font-size: 21px;
-  cursor: pointer;
+.side-panel-item:hover{background:#edf6ff;color:#2679b7}
+.side-panel-icon{
+  width:32px;
+  height:32px;
+  border-radius:9px;
+  background:#edf5fc;
+  color:#438fc9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
 }
+.side-panel-footer{padding:15px;border-top:1px solid #edf2f7}
+.side-panel-item.logout{color:#c65a5a}
+.side-panel-item.logout .side-panel-icon{background:#fff0f0;color:#c65a5a}
 
-.side-panel-content {
-  padding: 15px;
-  flex: 1;
-}
-
-.side-panel-title {
-  color: #91a2b3;
-  font-size: 11px;
-  font-weight: bold;
-  margin: 18px 8px 9px;
-}
-
-.side-panel-item {
-  width: 100%;
-  border: none;
-  background: transparent;
-  color: #43586d;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 12px;
-  border-radius: 11px;
-  font-family: inherit;
-  font-size: 13px;
-  text-align: right;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.side-panel-item:hover {
-  background: #edf6ff;
-  color: #2679b7;
-}
-
-.side-panel-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: #edf5fc;
-  color: #438fc9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  flex-shrink: 0;
-}
-
-.side-panel-footer {
-  padding: 15px;
-  border-top: 1px solid #edf2f7;
-}
-
-.side-panel-item.logout {
-  color: #c65a5a;
-}
-
-.side-panel-item.logout .side-panel-icon {
-  background: #fff0f0;
-  color: #c65a5a;
+@media(max-width:420px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
+
 <body>
 
 <div id="authScreen">
@@ -246,25 +239,24 @@ body.authenticated #authScreen{display:none}
 
 <header>
   <h1>آزمایشگاه</h1>
-
   <div class="menu-wrap">
-    <button class="menu-button" onclick="openSidePanel()">⋮</button>
+    <button class="menu-button" onclick="openSidePanel()" aria-label="باز کردن تنظیمات">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </header>
-  <div class="side-panel-overlay"
-     id="sidePanelOverlay"
-     onclick="closeSidePanel()">
-</div>
+
+<div class="side-panel-overlay" id="sidePanelOverlay" onclick="closeSidePanel()"></div>
 
 <div class="side-panel" id="sidePanel">
-
   <div class="side-panel-header">
     <strong>تنظیمات آزمایشگاه</strong>
     <button class="side-panel-close" onclick="closeSidePanel()">×</button>
   </div>
 
   <div class="side-panel-content">
-
     <div class="side-panel-title">مدیریت انبار</div>
 
     <button class="side-panel-item" onclick="closeSidePanel(); setStockStep()">
@@ -282,8 +274,7 @@ body.authenticated #authScreen{display:none}
       پشتیبان‌گیری
     </button>
 
-    <button class="side-panel-item"
-            onclick="closeSidePanel(); document.getElementById('restoreFile').click()">
+    <button class="side-panel-item" onclick="closeSidePanel(); document.getElementById('restoreFile').click()">
       <span class="side-panel-icon">↑</span>
       بازیابی پشتیبان
     </button>
@@ -300,30 +291,27 @@ body.authenticated #authScreen{display:none}
       قفل تغییرات
     </button>
 
-    <button class="side-panel-item"
-            id="requestAdminMenuButton"
-            style="display:none"
-            onclick="closeSidePanel(); requestAdminAccess()">
+    <button class="side-panel-item" id="requestAdminMenuButton" style="display:none" onclick="closeSidePanel(); requestAdminAccess()">
       <span class="side-panel-icon">♔</span>
       درخواست دسترسی ادمین
     </button>
 
-    <div class="side-panel-title"
-         id="sideAdminTitle"
-         style="display:none">
+    <div class="side-panel-title" id="sideAdminTitle" style="display:none">
       مدیریت سیستم
     </div>
 
-    <button class="side-panel-item"
-            id="adminPanelMenuButton"
-            style="display:none"
-            onclick="closeSidePanel(); openAdminPanel()">
+    <button class="side-panel-item" id="adminPanelMenuButton" style="display:none" onclick="closeSidePanel(); openAdminPanel()">
       <span class="side-panel-icon">⚙</span>
       پنل مدیریت
     </button>
-
   </div>
 
+  <div class="side-panel-footer">
+    <button class="side-panel-item logout" onclick="closeSidePanel(); logout()">
+      <span class="side-panel-icon">⇥</span>
+      خروج از حساب
+    </button>
+  </div>
 </div>
 
 <main class="container">
@@ -347,7 +335,8 @@ body.authenticated #authScreen{display:none}
     <div id="editFields">
       <div class="field"><label>نام ماده</label><input id="nameInput" placeholder="نام ماده را وارد کنید"></div>
       <div class="field"><label>موجودی</label><input id="stockInput" type="number" min="0" step="0.01" value="0"></div>
-      <div class="field"><label>واحد</label>
+      <div class="field">
+        <label>واحد</label>
         <select id="unitInput">
           <option>گرم</option><option>کیلوگرم</option><option>میلی‌لیتر</option><option>لیتر</option><option>عدد</option><option>بسته</option><option>متر</option><option>سانتی‌متر</option>
         </select>
@@ -375,7 +364,8 @@ body.authenticated #authScreen{display:none}
   <div class="modal purchase-modal">
     <h2>هشدار خرید مواد</h2>
     <div class="field"><label>حد هشدار موجودی</label><input id="purchaseThresholdInput" type="number" min="0" step="0.01" placeholder="مثلاً ۵۰۰"></div>
-    <div class="field"><label>واحد هشدار</label>
+    <div class="field">
+      <label>واحد هشدار</label>
       <select id="purchaseUnitInput">
         <option>گرم</option><option>کیلوگرم</option><option>میلی‌لیتر</option><option>لیتر</option><option>عدد</option><option>بسته</option><option>متر</option><option>سانتی‌متر</option>
       </select>
@@ -422,21 +412,20 @@ body.authenticated #authScreen{display:none}
 <div id="toast"></div>
 
 <script>
+'use strict';
 
-  function openSidePanel() {
+/* باز و بسته کردن پنل کناری */
+function openSidePanel(){
   document.getElementById('sidePanel').classList.add('show');
   document.getElementById('sidePanelOverlay').classList.add('show');
-
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow='hidden';
 }
 
-function closeSidePanel() {
+function closeSidePanel(){
   document.getElementById('sidePanel').classList.remove('show');
   document.getElementById('sidePanelOverlay').classList.remove('show');
-
-  document.body.style.overflow = '';
+  document.body.style.overflow='';
 }
-'use strict';
 
 const API_URL='https://script.google.com/macros/s/AKfycbzNpenH5JLsutLrmHWwd-7DA5IYXdRO4n0a1ARn0M_rQ3dReoJvdbAcLdVRNfnJG_ol/exec';
 const STORAGE_KEY='lab_inventory_backup';
@@ -455,6 +444,7 @@ let systemSettings={globalLock:false};
 function getToken(){return sessionStorage.getItem(TOKEN_KEY)||''}
 function isAdmin(){return currentUser&&currentUser.role==='admin'}
 function can(permission){return isAdmin()||currentPermissions[permission]===true}
+
 function updateLockState(){
   globalLocked=!!systemSettings.globalLock&&!isAdmin();
   locked=localLocked||globalLocked;
@@ -465,6 +455,7 @@ function updateLockState(){
     button.title=globalLocked?'قفل سراسری توسط مدیر فعال شده است':'';
   }
 }
+
 function getDismissedStorageKey(){return 'lab_purchase_dismissed_'+getToken()}
 
 function loadDismissedPurchaseNotices(){
@@ -473,40 +464,65 @@ function loadDismissedPurchaseNotices(){
     dismissedPurchaseIds=new Set(Array.isArray(saved)?saved.map(String):[]);
   }catch(e){dismissedPurchaseIds=new Set()}
 }
+
 function saveDismissedPurchaseNotices(){
   try{sessionStorage.setItem(getDismissedStorageKey(),JSON.stringify([...dismissedPurchaseIds]))}
   catch(e){console.log('ذخیره وضعیت اعلان‌ها انجام نشد')}
 }
+
 function createRequestId(){
   const bytes=new Uint8Array(16);
   crypto.getRandomValues(bytes);
   return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
 }
+
 function pollResult(requestId){
   return new Promise((resolve,reject)=>{
     const callbackName='result_'+createRequestId();
     const startedAt=Date.now();
     let finished=false,activeScript=null;
-    function cleanup(){if(activeScript)activeScript.remove();delete window[callbackName]}
-    function fail(message){if(finished)return;finished=true;cleanup();reject(new Error(message))}
+
+    function cleanup(){
+      if(activeScript)activeScript.remove();
+      delete window[callbackName];
+    }
+
+    function fail(message){
+      if(finished)return;
+      finished=true;cleanup();reject(new Error(message));
+    }
+
     window[callbackName]=function(result){
       if(finished)return;
-      if(result&&result.pending){if(activeScript){activeScript.remove();activeScript=null}return}
+      if(result&&result.pending){
+        if(activeScript){activeScript.remove();activeScript=null}
+        return;
+      }
       finished=true;cleanup();resolve(result);
     };
+
     function poll(){
       if(finished)return;
-      if(Date.now()-startedAt>18000){fail('پاسخی از سرور دریافت نشد؛ اتصال یا انتشار برنامه را بررسی کنید');return}
+      if(Date.now()-startedAt>18000){
+        fail('پاسخی از سرور دریافت نشد؛ اتصال یا انتشار برنامه را بررسی کنید');
+        return;
+      }
       if(activeScript)activeScript.remove();
-      const script=document.createElement('script');activeScript=script;
+      const script=document.createElement('script');
+      activeScript=script;
       script.onerror=()=>fail('خطا در دریافت پاسخ سرور');
       script.src=API_URL+'?rid='+encodeURIComponent(requestId)+'&callback='+encodeURIComponent(callbackName)+'&t='+Date.now();
       document.body.appendChild(script);
-      setTimeout(()=>{if(!finished&&activeScript===script){script.remove();activeScript=null;poll()}},1000);
+      setTimeout(()=>{
+        if(!finished&&activeScript===script){
+          script.remove();activeScript=null;poll();
+        }
+      },1000);
     }
     poll();
   });
 }
+
 async function apiRequest(payload){
   const requestId=createRequestId(),body=new URLSearchParams();
   body.append('payload',JSON.stringify({...payload,requestId}));
@@ -515,14 +531,54 @@ async function apiRequest(payload){
   if(!result||!result.success)throw new Error((result&&result.error)||'عملیات ناموفق بود');
   return result;
 }
+
 function showToast(message){
   const toast=document.getElementById('toast');
-  toast.textContent=message;toast.classList.add('show');
+  toast.textContent=message;
+  toast.classList.add('show');
   setTimeout(()=>toast.classList.remove('show'),2300);
 }
+
 function setStatus(message){document.getElementById('status').textContent=message}
 function saveLocalBackup(){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
 
+/* خروج از حساب کاربری */
+function logout(){
+  if(!confirm('از حساب کاربری خارج می‌شوید؟'))return;
+
+  sessionStorage.removeItem(TOKEN_KEY);
+  currentUser=null;
+  currentPermissions={notifications:true,view:true,add:true,edit:true,stock:true,delete:true};
+  items=[];
+  selectedIds=[];
+  localLocked=false;
+  globalLocked=false;
+  locked=false;
+  deleteMode=false;
+  activePurchaseNoticeId=null;
+  purchaseNoticeQueue=[];
+  queuedPurchaseIds.clear();
+  dismissedPurchaseIds.clear();
+
+  document.getElementById('purchaseNoticeBg').classList.remove('show');
+  document.getElementById('adminPanelBg').classList.remove('show');
+  document.getElementById('modalBg').classList.remove('show');
+  document.getElementById('purchaseModalBg').classList.remove('show');
+  document.getElementById('deleteBar').classList.remove('show');
+
+  document.body.classList.remove('authenticated');
+  document.getElementById('authUsername').value='';
+  document.getElementById('authPassword').value='';
+  document.getElementById('authMessage').textContent='با موفقیت از حساب خارج شدید.';
+  document.getElementById('authTitle').textContent='ورود به آزمایشگاه';
+  document.getElementById('registerFields').style.display='none';
+  document.getElementById('switchAuth').textContent='ساخت حساب کاربری جدید';
+  authMode='login';
+
+  closeSidePanel();
+}
+
+/* ورود و ثبت‌نام */
 function switchAuthMode(){
   authMode=authMode==='login'?'register':'login';
   document.getElementById('authTitle').textContent=authMode==='login'?'ورود به آزمایشگاه':'ثبت‌نام در آزمایشگاه';
@@ -531,38 +587,65 @@ function switchAuthMode(){
   document.getElementById('authPassword').value='';
   document.getElementById('authMessage').textContent='';
 }
+
 async function submitAuth(){
   const username=document.getElementById('authUsername').value.trim();
   const password=document.getElementById('authPassword').value;
   const message=document.getElementById('authMessage');
   const button=document.getElementById('authSubmitButton');
-  if(!username||!password){message.textContent='نام کاربری و رمز عبور را وارد کنید';return}
-  if(authMode==='register'&&!document.getElementById('authName').value.trim()){
-    message.textContent='نام و نام خانوادگی را وارد کنید';return;
+
+  if(!username||!password){
+    message.textContent='نام کاربری و رمز عبور را وارد کنید';
+    return;
   }
-  button.disabled=true;button.textContent='لطفاً صبر کنید...';
+
+  if(authMode==='register'&&!document.getElementById('authName').value.trim()){
+    message.textContent='نام و نام خانوادگی را وارد کنید';
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent='لطفاً صبر کنید...';
+
   try{
     message.textContent='در حال ارتباط با سرور...';
+
     if(authMode==='register'){
-      const result=await apiRequest({action:'register',name:document.getElementById('authName').value.trim(),username,password});
+      const result=await apiRequest({
+        action:'register',
+        name:document.getElementById('authName').value.trim(),
+        username,
+        password
+      });
       message.textContent=result.message||'ثبت‌نام انجام شد؛ منتظر تأیید مدیر بمانید';
-      document.getElementById('authPassword').value='';return;
+      document.getElementById('authPassword').value='';
+      return;
     }
+
     const result=await apiRequest({action:'login',username,password});
     if(!result.session||!result.session.token)throw new Error('پاسخ ورود از سرور معتبر نیست');
+
     sessionStorage.setItem(TOKEN_KEY,result.session.token);
     loadDismissedPurchaseNotices();
     document.getElementById('authPassword').value='';
     await initialize();
-  }catch(error){message.textContent=error.message||'خطا در ارتباط با سرور'}
-  finally{button.disabled=false;button.textContent=authMode==='login'?'ورود':'ثبت‌نام'}
+
+  }catch(error){
+    message.textContent=error.message||'خطا در ارتباط با سرور';
+  }finally{
+    button.disabled=false;
+    button.textContent=authMode==='login'?'ورود':'ثبت‌نام';
+  }
 }
 
+/* اطلاعات مواد */
 function normalizeItem(item){
   const thresholdValue=item.purchaseThreshold??item['حد هشدار خرید']??null;
   const purchasedValue=item.purchasePurchased??item['خریداری شده']??false;
+
   return {
-    id:String(item.id||''),name:String(item.name||item.title||item['نام ماده']||''),
+    id:String(item.id||''),
+    name:String(item.name||item.title||item['نام ماده']||''),
     stock:Number(item.stock??item.quantity??item['موجودی']??0)||0,
     unit:item.unit||item['واحد']||'گرم',
     location:item.location||item['محل نگهداری']||'',
@@ -572,24 +655,34 @@ function normalizeItem(item){
     purchasePurchased:purchasedValue===true||String(purchasedValue).toLowerCase()==='true'||String(purchasedValue)==='1'
   };
 }
-function hasPendingStockChange(id){return !!(window.stockQueues&&window.stockQueues[String(id)])}
+
+function hasPendingStockChange(id){
+  return !!(window.stockQueues&&window.stockQueues[String(id)]);
+}
 
 async function loadFromServer(){
   const result=await apiRequest({action:'list',token:getToken()});
   const oldItems=new Map(items.map(item=>[String(item.id),item]));
   const receivedItems=Array.isArray(result.items)?result.items.map(normalizeItem):[];
+
   items=receivedItems.map(item=>{
     const oldItem=oldItems.get(String(item.id));
     if(oldItem&&hasPendingStockChange(item.id))return {...item,stock:oldItem.stock};
     return item;
   });
-  lastServerUpdate=Date.now();saveLocalBackup();renderItems();queuePurchaseNotices();
+
+  lastServerUpdate=Date.now();
+  saveLocalBackup();
+  renderItems();
+  queuePurchaseNotices();
   setStatus('اتصال برقرار است · '+items.length+' ماده');
   return items;
 }
+
 async function sendToServer(payload){
   try{
     const result=await apiRequest({...payload,token:getToken()});
+
     if(payload.action==='add'){
       if(!result.id)throw new Error('شناسه ماده از سرور دریافت نشد');
       items.push({...normalizeItem(payload.item||{}),id:String(result.id)});
@@ -603,63 +696,110 @@ async function sendToServer(payload){
       items=items.filter(item=>!ids.has(String(item.id)));
       ids.forEach(id=>{queuedPurchaseIds.delete(id);dismissedPurchaseIds.delete(id)});
     }else if(payload.action==='import'){
-      await loadFromServer();return true;
+      await loadFromServer();
+      return true;
     }else if(payload.action==='setPurchaseAlert'){
       const item=items.find(entry=>String(entry.id)===String(payload.id));
-      if(item){item.purchaseThreshold=Number(payload.threshold);item.purchaseUnit=payload.unit;item.purchasePurchased=false}
-      const id=String(payload.id);dismissedPurchaseIds.delete(id);queuedPurchaseIds.delete(id);saveDismissedPurchaseNotices();
+      if(item){
+        item.purchaseThreshold=Number(payload.threshold);
+        item.purchaseUnit=payload.unit;
+        item.purchasePurchased=false;
+      }
+      const id=String(payload.id);
+      dismissedPurchaseIds.delete(id);
+      queuedPurchaseIds.delete(id);
+      saveDismissedPurchaseNotices();
     }else if(payload.action==='markPurchaseDone'){
       const item=items.find(entry=>String(entry.id)===String(payload.id));
       if(item)item.purchasePurchased=true;
-      const id=String(payload.id);queuedPurchaseIds.delete(id);dismissedPurchaseIds.delete(id);saveDismissedPurchaseNotices();
+      const id=String(payload.id);
+      queuedPurchaseIds.delete(id);
+      dismissedPurchaseIds.delete(id);
+      saveDismissedPurchaseNotices();
     }else if(payload.action==='receivePurchase'){
       const item=items.find(entry=>String(entry.id)===String(payload.id));
-      if(item){item.stock=Number(result.stock);item.purchasePurchased=false}
-      const id=String(payload.id);queuedPurchaseIds.delete(id);dismissedPurchaseIds.add(id);saveDismissedPurchaseNotices();
+      if(item){
+        item.stock=Number(result.stock);
+        item.purchasePurchased=false;
+      }
+      const id=String(payload.id);
+      queuedPurchaseIds.delete(id);
+      dismissedPurchaseIds.add(id);
+      saveDismissedPurchaseNotices();
     }
-    lastServerUpdate=Date.now();saveLocalBackup();renderItems();
+
+    lastServerUpdate=Date.now();
+    saveLocalBackup();
+    renderItems();
     setStatus('اتصال برقرار است · '+items.length+' ماده');
-    queuePurchaseNotices();return true;
-  }catch(error){console.error('خطا در ارسال اطلاعات:',error);showToast(error.message||'عملیات ناموفق بود');return false}
+    queuePurchaseNotices();
+    return true;
+
+  }catch(error){
+    console.error('خطا در ارسال اطلاعات:',error);
+    showToast(error.message||'عملیات ناموفق بود');
+    return false;
+  }
 }
 
-function toggleMenu(){document.getElementById('menu').classList.toggle('show')}
+/* تنظیم گام موجودی */
 function setStockStep(){
   const options=[0.01,0.1,0.5,1,5,10,50,100];
   const selected=prompt('مقدار افزایش و کاهش را وارد کن:\n0.01 ، 0.1 ، 0.5 ، 1 ، 5 ، 10 ، 50 ، 100',String(stockStep));
   if(selected===null)return;
+
   const value=Number(selected.trim());
-  if(!options.includes(value)){showToast('عدد انتخاب‌شده معتبر نیست');return}
-  stockStep=value;localStorage.setItem('lab_stock_step',String(value));
-  document.getElementById('menu').classList.remove('show');showToast('مقدار افزایش و کاهش تغییر کرد');
+  if(!options.includes(value)){
+    showToast('عدد انتخاب‌شده معتبر نیست');
+    return;
+  }
+
+  stockStep=value;
+  localStorage.setItem('lab_stock_step',String(value));
+  showToast('مقدار افزایش و کاهش تغییر کرد');
 }
-document.addEventListener('click',event=>{
-  if(!event.target.closest('.menu-wrap'))document.getElementById('menu').classList.remove('show');
-});
+
 function escapeHTML(value){
   return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
 }
 
+/* نمایش مواد */
 function renderItems(){
   const grid=document.getElementById('grid');
   const search=document.getElementById('search').value.trim().toLowerCase();
-  const filtered=items.filter(item=>String(item.name).toLowerCase().includes(search)||String(item.category).toLowerCase().includes(search)||String(item.location).toLowerCase().includes(search));
+  const filtered=items.filter(item=>
+    String(item.name).toLowerCase().includes(search)||
+    String(item.category).toLowerCase().includes(search)||
+    String(item.location).toLowerCase().includes(search)
+  );
+
   grid.innerHTML='';
+
   if(!filtered.length){
     grid.innerHTML='<div class="empty">ماده‌ای پیدا نشد</div>';
     document.getElementById('addButton').style.display=!locked&&can('add')&&!deleteMode?'block':'none';
     return;
   }
+
   filtered.forEach(item=>{
     const card=document.createElement('div');
     card.className='card'+(selectedIds.includes(item.id)?' selected':'')+(item.purchasePurchased?' purchase-done':'');
+
     card.onclick=()=>{
-      if(deleteMode){selectForDelete(item.id);return}
-      if(can('edit')||(item.purchasePurchased&&can('stock'))){openEdit(item.id);return}
+      if(deleteMode){
+        selectForDelete(item.id);
+        return;
+      }
+      if(can('edit')||(item.purchasePurchased&&can('stock'))){
+        openEdit(item.id);
+        return;
+      }
       showToast('اجازه ویرایش این ماده را ندارید');
     };
+
     const hasThreshold=item.purchaseThreshold!==null&&item.purchaseThreshold!==undefined&&item.purchaseThreshold!=='';
     const showAlertIcon=can('edit')&&(!hasThreshold||(Number.isFinite(Number(item.purchaseThreshold))&&Number(item.stock)<=Number(item.purchaseThreshold)&&!item.purchasePurchased));
+
     card.innerHTML=`
       ${showAlertIcon?'<button class="purchase-alert-button" type="button" title="تنظیم هشدار خرید" aria-label="تنظیم هشدار خرید">!</button>':''}
       <h3>${escapeHTML(item.name)}</h3>
@@ -668,88 +808,170 @@ function renderItems(){
       <div class="location">${escapeHTML(item.location)}${item.category?' · '+escapeHTML(item.category):''}</div>
       ${!locked&&!deleteMode&&can('stock')?'<div class="quick-actions"><button title="کاهش موجودی" data-action="minus">−</button><button title="افزایش موجودی" data-action="plus">+</button></div>':''}
     `;
+
     const alertButton=card.querySelector('.purchase-alert-button');
-    if(alertButton)alertButton.onclick=event=>{event.stopPropagation();openPurchaseModal(item.id)};
+    if(alertButton)alertButton.onclick=event=>{
+      event.stopPropagation();
+      openPurchaseModal(item.id);
+    };
+
     const minus=card.querySelector('[data-action="minus"]');
     const plus=card.querySelector('[data-action="plus"]');
-    if(minus)minus.onclick=event=>{event.stopPropagation();adjustStock(item.id,-stockStep)};
-    if(plus)plus.onclick=event=>{event.stopPropagation();adjustStock(item.id,stockStep)};
+
+    if(minus)minus.onclick=event=>{
+      event.stopPropagation();
+      adjustStock(item.id,-stockStep);
+    };
+    if(plus)plus.onclick=event=>{
+      event.stopPropagation();
+      adjustStock(item.id,stockStep);
+    };
+
     grid.appendChild(card);
   });
+
   document.getElementById('addButton').style.display=!locked&&can('add')&&!deleteMode?'block':'none';
 }
 
+/* هشدار خرید */
 function openPurchaseModal(id){
   if(locked||!can('edit'))return showToast('اجازه تنظیم هشدار خرید را ندارید');
-  const item=items.find(entry=>String(entry.id)===String(id));if(!item)return;
+  const item=items.find(entry=>String(entry.id)===String(id));
+  if(!item)return;
+
   purchaseModalItemId=String(id);
   document.getElementById('purchaseThresholdInput').value=item.purchaseThreshold??'';
   document.getElementById('purchaseUnitInput').value=item.purchaseUnit||item.unit||'گرم';
   document.getElementById('purchaseModalBg').classList.add('show');
 }
-function closePurchaseModal(){document.getElementById('purchaseModalBg').classList.remove('show');purchaseModalItemId=null}
-function purchaseModalBackdrop(event){if(event.target.id==='purchaseModalBg')closePurchaseModal()}
+
+function closePurchaseModal(){
+  document.getElementById('purchaseModalBg').classList.remove('show');
+  purchaseModalItemId=null;
+}
+
+function purchaseModalBackdrop(event){
+  if(event.target.id==='purchaseModalBg')closePurchaseModal();
+}
+
 async function savePurchaseAlert(){
   if(!purchaseModalItemId||locked||!can('edit'))return;
+
   const thresholdText=document.getElementById('purchaseThresholdInput').value.trim();
-  const threshold=Number(thresholdText),unit=document.getElementById('purchaseUnitInput').value;
-  if(thresholdText===''||!Number.isFinite(threshold)||threshold<0)return showToast('حد هشدار را به‌درستی وارد کنید');
+  const threshold=Number(thresholdText);
+  const unit=document.getElementById('purchaseUnitInput').value;
+
+  if(thresholdText===''||!Number.isFinite(threshold)||threshold<0){
+    return showToast('حد هشدار را به‌درستی وارد کنید');
+  }
+
   const button=document.getElementById('purchaseSaveButton');
-  button.disabled=true;button.textContent='در حال ذخیره...';
+  button.disabled=true;
+  button.textContent='در حال ذخیره...';
+
   try{
     const success=await sendToServer({action:'setPurchaseAlert',id:purchaseModalItemId,threshold,unit});
-    if(!success)return;closePurchaseModal();showToast('هشدار خرید ذخیره شد');
-  }finally{button.disabled=false;button.textContent='ذخیره'}
+    if(!success)return;
+    closePurchaseModal();
+    showToast('هشدار خرید ذخیره شد');
+  }finally{
+    button.disabled=false;
+    button.textContent='ذخیره';
+  }
 }
 
 function queuePurchaseNotices(){
   if(!document.body.classList.contains('authenticated'))return;
   if(!can('notifications'))return;
+
   items.forEach(item=>{
     const id=String(item.id),threshold=item.purchaseThreshold;
     if(threshold===null||threshold===undefined||threshold===''||!Number.isFinite(Number(threshold)))return;
     if(item.purchasePurchased||Number(item.stock)>Number(threshold))return;
     if(dismissedPurchaseIds.has(id)||queuedPurchaseIds.has(id))return;
-    queuedPurchaseIds.add(id);purchaseNoticeQueue.push(id);
+
+    queuedPurchaseIds.add(id);
+    purchaseNoticeQueue.push(id);
   });
+
   showNextPurchaseNotice();
 }
+
 function showNextPurchaseNotice(){
   if(activePurchaseNoticeId!==null||!purchaseNoticeQueue.length||!can('notifications'))return;
+
   const id=purchaseNoticeQueue.shift();
   const item=items.find(entry=>String(entry.id)===String(id));
-  if(!item){queuedPurchaseIds.delete(id);showNextPurchaseNotice();return}
-  if(item.purchasePurchased){queuedPurchaseIds.delete(id);showNextPurchaseNotice();return}
+
+  if(!item){
+    queuedPurchaseIds.delete(id);
+    showNextPurchaseNotice();
+    return;
+  }
+  if(item.purchasePurchased){
+    queuedPurchaseIds.delete(id);
+    showNextPurchaseNotice();
+    return;
+  }
+
   activePurchaseNoticeId=id;
   const threshold=Number(item.purchaseThreshold);
-  document.getElementById('purchaseNoticeBody').textContent='موجودی ماده «'+item.name+'» به '+Number(item.stock).toLocaleString('fa-IR')+' '+item.unit+' رسیده است. حد هشدار خرید شما '+threshold.toLocaleString('fa-IR')+' '+(item.purchaseUnit||item.unit)+' تعیین شده است. این ماده نیاز به خرید دارد.';
+
+  document.getElementById('purchaseNoticeBody').textContent=
+    'موجودی ماده «'+item.name+'» به '+Number(item.stock).toLocaleString('fa-IR')+' '+item.unit+
+    ' رسیده است. حد هشدار خرید شما '+threshold.toLocaleString('fa-IR')+' '+(item.purchaseUnit||item.unit)+
+    ' تعیین شده است. این ماده نیاز به خرید دارد.';
+
   document.getElementById('purchaseNoticeBg').classList.add('show');
 }
+
 function dismissPurchaseNotice(){
   if(activePurchaseNoticeId===null)return;
+
   const id=String(activePurchaseNoticeId);
-  dismissedPurchaseIds.add(id);queuedPurchaseIds.delete(id);saveDismissedPurchaseNotices();
+  dismissedPurchaseIds.add(id);
+  queuedPurchaseIds.delete(id);
+  saveDismissedPurchaseNotices();
+
   activePurchaseNoticeId=null;
   document.getElementById('purchaseNoticeBg').classList.remove('show');
   showNextPurchaseNotice();
 }
+
 async function confirmPurchaseDone(){
   if(activePurchaseNoticeId===null||!can('edit'))return showToast('اجازه ثبت وضعیت خرید را ندارید');
-  const id=String(activePurchaseNoticeId),button=document.querySelector('.purchase-done-button');
-  button.disabled=true;button.textContent='در حال ثبت...';
+
+  const id=String(activePurchaseNoticeId);
+  const button=document.querySelector('.purchase-done-button');
+  button.disabled=true;
+  button.textContent='در حال ثبت...';
+
   try{
     const success=await sendToServer({action:'markPurchaseDone',id});
     if(!success)return;
-    queuedPurchaseIds.delete(id);dismissedPurchaseIds.delete(id);
-    activePurchaseNoticeId=null;document.getElementById('purchaseNoticeBg').classList.remove('show');
-    saveLocalBackup();renderItems();showToast('وضعیت خرید ثبت شد');showNextPurchaseNotice();
-  }finally{button.disabled=false;button.textContent='خریداری شد'}
+
+    queuedPurchaseIds.delete(id);
+    dismissedPurchaseIds.delete(id);
+    activePurchaseNoticeId=null;
+    document.getElementById('purchaseNoticeBg').classList.remove('show');
+    saveLocalBackup();
+    renderItems();
+    showToast('وضعیت خرید ثبت شد');
+    showNextPurchaseNotice();
+  }finally{
+    button.disabled=false;
+    button.textContent='خریداری شد';
+  }
 }
 
+/* افزودن و ویرایش ماده */
 function openAdd(){
   if(locked)return showToast('تغییرات قفل است');
   if(!can('add'))return showToast('اجازه افزودن ماده را ندارید');
-  editingId=null;originalStock=0;
+
+  editingId=null;
+  originalStock=0;
+
   document.getElementById('modalTitle').textContent='افزودن ماده';
   document.getElementById('nameInput').value='';
   document.getElementById('stockInput').value='0';
@@ -762,12 +984,21 @@ function openAdd(){
   document.getElementById('receiveStockInput').value='';
   document.getElementById('modalBg').classList.add('show');
 }
+
 function openEdit(id){
   if(locked)return showToast('تغییرات قفل است');
-  const item=items.find(entry=>String(entry.id)===String(id));if(!item)return;
-  const canEdit=can('edit'),canReceive=can('stock')&&item.purchasePurchased;
+
+  const item=items.find(entry=>String(entry.id)===String(id));
+  if(!item)return;
+
+  const canEdit=can('edit');
+  const canReceive=can('stock')&&item.purchasePurchased;
+
   if(!canEdit&&!canReceive)return showToast('اجازه ویرایش این ماده را ندارید');
-  editingId=id;originalStock=Number(item.stock)||0;
+
+  editingId=id;
+  originalStock=Number(item.stock)||0;
+
   document.getElementById('modalTitle').textContent='ویرایش ماده';
   document.getElementById('nameInput').value=item.name;
   document.getElementById('stockInput').value=item.stock;
@@ -780,158 +1011,288 @@ function openEdit(id){
   document.getElementById('receiveStockInput').value='';
   document.getElementById('modalBg').classList.add('show');
 }
+
 function closeModal(){document.getElementById('modalBg').classList.remove('show')}
 
 async function receivePurchasedItem(){
   if(!editingId||locked||!can('stock'))return;
+
   const item=items.find(entry=>String(entry.id)===String(editingId));
   if(!item||!item.purchasePurchased)return;
-  const stockText=document.getElementById('receiveStockInput').value.trim(),stock=Number(stockText);
-  if(stockText===''||!Number.isFinite(stock)||stock<0)return showToast('موجودی جدید را به‌درستی وارد کنید');
+
+  const stockText=document.getElementById('receiveStockInput').value.trim();
+  const stock=Number(stockText);
+
+  if(stockText===''||!Number.isFinite(stock)||stock<0){
+    return showToast('موجودی جدید را به‌درستی وارد کنید');
+  }
+
   const button=document.getElementById('receivePurchaseButton');
-  button.disabled=true;button.textContent='در حال ثبت...';
+  button.disabled=true;
+  button.textContent='در حال ثبت...';
+
   try{
     const success=await sendToServer({action:'receivePurchase',id:String(editingId),stock});
-    if(!success)return;closeModal();showToast('تحویل ماده ثبت شد و موجودی به‌روزرسانی شد');
-  }finally{button.disabled=false;button.textContent='تحویل گرفته شد'}
+    if(!success)return;
+    closeModal();
+    showToast('تحویل ماده ثبت شد و موجودی به‌روزرسانی شد');
+  }finally{
+    button.disabled=false;
+    button.textContent='تحویل گرفته شد';
+  }
 }
+
 function markNotReceived(){
   if(!editingId)return;
+
   const id=String(editingId);
-  dismissedPurchaseIds.add(id);queuedPurchaseIds.delete(id);
+  dismissedPurchaseIds.add(id);
+  queuedPurchaseIds.delete(id);
   purchaseNoticeQueue=purchaseNoticeQueue.filter(queuedId=>String(queuedId)!==id);
   saveDismissedPurchaseNotices();
+
   if(String(activePurchaseNoticeId)===id){
-    activePurchaseNoticeId=null;document.getElementById('purchaseNoticeBg').classList.remove('show');showNextPurchaseNotice();
+    activePurchaseNoticeId=null;
+    document.getElementById('purchaseNoticeBg').classList.remove('show');
+    showNextPurchaseNotice();
   }
-  closeModal();showToast('وضعیت ماده تغییری نکرد');
+
+  closeModal();
+  showToast('وضعیت ماده تغییری نکرد');
 }
+
 async function saveItem(){
   if(locked)return showToast('تغییرات قفل است');
   if(editingId&&!can('edit'))return showToast('اجازه ویرایش اطلاعات را ندارید');
   if(!editingId&&!can('add'))return showToast('اجازه افزودن ماده را ندارید');
-  const name=document.getElementById('nameInput').value.trim(),stock=Number(document.getElementById('stockInput').value);
+
+  const name=document.getElementById('nameInput').value.trim();
+  const stock=Number(document.getElementById('stockInput').value);
+
   if(!name)return showToast('نام ماده را وارد کنید');
   if(!Number.isFinite(stock)||stock<0)return showToast('موجودی نامعتبر است');
-  const item={name,stock,unit:document.getElementById('unitInput').value,location:document.getElementById('locationInput').value.trim(),category:document.getElementById('categoryInput').value.trim()};
-  const button=document.getElementById('saveButton');button.disabled=true;button.textContent='در حال ذخیره...';
+
+  const item={
+    name,
+    stock,
+    unit:document.getElementById('unitInput').value,
+    location:document.getElementById('locationInput').value.trim(),
+    category:document.getElementById('categoryInput').value.trim()
+  };
+
+  const button=document.getElementById('saveButton');
+  button.disabled=true;
+  button.textContent='در حال ذخیره...';
+
   try{
     let success;
     if(editingId){
       const delta=Math.round((stock-originalStock)*1000000)/1000000;
       success=await sendToServer({action:'save',id:editingId,item,delta});
-    }else success=await sendToServer({action:'add',item});
-    if(!success)return;closeModal();showToast('اطلاعات با موفقیت ذخیره شد');
-  }finally{button.disabled=false;button.textContent='ذخیره'}
+    }else{
+      success=await sendToServer({action:'add',item});
+    }
+
+    if(!success)return;
+    closeModal();
+    showToast('اطلاعات با موفقیت ذخیره شد');
+  }finally{
+    button.disabled=false;
+    button.textContent='ذخیره';
+  }
 }
+
+/* تغییر موجودی */
 async function adjustStock(id,delta){
   if(locked)return showToast('تغییرات قفل است');
   if(!can('stock'))return showToast('اجازه تغییر موجودی را ندارید');
-  const key=String(id),item=items.find(entry=>String(entry.id)===key);if(!item)return;
-  const change=Number(delta),oldStock=Number(item.stock)||0;
+
+  const key=String(id);
+  const item=items.find(entry=>String(entry.id)===key);
+  if(!item)return;
+
+  const change=Number(delta);
+  const oldStock=Number(item.stock)||0;
   const newStock=Math.round((oldStock+change)*1000000)/1000000;
+
   if(newStock<0)return showToast('موجودی نمی‌تواند منفی شود');
-  item.stock=newStock;saveLocalBackup();renderItems();
+
+  item.stock=newStock;
+  saveLocalBackup();
+  renderItems();
+
   window.stockQueues=window.stockQueues||Object.create(null);
   const previous=window.stockQueues[key]||Promise.resolve();
+
   const current=previous.then(async()=>{
     const success=await sendToServer({action:'adjust',id,delta:change});
+
     if(!success){
       const currentItem=items.find(entry=>String(entry.id)===key);
-      if(currentItem){currentItem.stock=Math.max(0,Math.round((Number(currentItem.stock)-change)*1000000)/1000000);saveLocalBackup();renderItems()}
+      if(currentItem){
+        currentItem.stock=Math.max(0,Math.round((Number(currentItem.stock)-change)*1000000)/1000000);
+        saveLocalBackup();
+        renderItems();
+      }
     }
   });
+
   window.stockQueues[key]=current;
-  current.then(()=>{if(window.stockQueues[key]===current)delete window.stockQueues[key]});
+  current.then(()=>{
+    if(window.stockQueues[key]===current)delete window.stockQueues[key];
+  });
 }
 
+/* حذف مواد */
 function toggleDeleteMode(){
   if(locked)return showToast('ابتدا قفل تغییرات را باز کنید');
   if(!can('delete'))return showToast('اجازه حذف ماده را ندارید');
-  deleteMode=!deleteMode;selectedIds=[];
+
+  deleteMode=!deleteMode;
+  selectedIds=[];
   document.getElementById('deleteBar').classList.toggle('show',deleteMode);
-  document.getElementById('menu').classList.remove('show');
-  renderItems();updateSelectedCount();
+  renderItems();
+  updateSelectedCount();
 }
+
 function selectForDelete(id){
   if(!can('delete'))return;
-  if(selectedIds.includes(id))selectedIds=selectedIds.filter(value=>value!==id);
-  else selectedIds.push(id);
-  renderItems();updateSelectedCount();
+
+  if(selectedIds.includes(id)){
+    selectedIds=selectedIds.filter(value=>value!==id);
+  }else{
+    selectedIds.push(id);
+  }
+
+  renderItems();
+  updateSelectedCount();
 }
-function updateSelectedCount(){document.getElementById('selectedCount').textContent=selectedIds.length.toLocaleString('fa-IR')+' ماده انتخاب شده'}
-function cancelDelete(){deleteMode=false;selectedIds=[];document.getElementById('deleteBar').classList.remove('show');renderItems()}
+
+function updateSelectedCount(){
+  document.getElementById('selectedCount').textContent=selectedIds.length.toLocaleString('fa-IR')+' ماده انتخاب شده';
+}
+
+function cancelDelete(){
+  deleteMode=false;
+  selectedIds=[];
+  document.getElementById('deleteBar').classList.remove('show');
+  renderItems();
+}
+
 async function deleteSelected(){
   if(!can('delete'))return showToast('اجازه حذف ماده را ندارید');
   if(locked)return showToast('تغییرات قفل است');
   if(!selectedIds.length)return showToast('ماده‌ای انتخاب نشده است');
   if(!confirm('مواد انتخاب‌شده حذف شوند؟'))return;
+
   const success=await sendToServer({action:'delete',ids:selectedIds});
-  if(!success)return;cancelDelete();showToast('مواد انتخاب‌شده حذف شدند');
-}
-function toggleLock(){
-  if(globalLocked)return showToast('قفل سراسری توسط مدیر فعال شده است');
-  localLocked=!localLocked;updateLockState();
-  document.getElementById('menu').classList.remove('show');
-  renderItems();showToast(localLocked?'تغییرات قفل شد':'قفل تغییرات باز شد');
+  if(!success)return;
+
+  cancelDelete();
+  showToast('مواد انتخاب‌شده حذف شدند');
 }
 
+/* قفل تغییرات */
+function toggleLock(){
+  if(globalLocked)return showToast('قفل سراسری توسط مدیر فعال شده است');
+
+  localLocked=!localLocked;
+  updateLockState();
+  renderItems();
+  showToast(localLocked?'تغییرات قفل شد':'قفل تغییرات باز شد');
+}
+
+/* پشتیبان‌گیری و بازیابی */
 function backupData(){
   const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=url;link.download='backup-laboratory.json';link.click();URL.revokeObjectURL(url);
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='backup-laboratory.json';
+  link.click();
+  URL.revokeObjectURL(url);
   showToast('پشتیبان تهیه شد');
 }
+
 async function restoreData(event){
-  const file=event.target.files[0];if(!file)return;
+  const file=event.target.files[0];
+  if(!file)return;
+
   try{
     if(locked||!can('add'))throw new Error('اجازه بازیابی اطلاعات را ندارید');
+
     const restored=JSON.parse(await file.text());
     if(!Array.isArray(restored))throw new Error('فایل نامعتبر است');
     if(!confirm('اطلاعات فایل به انبار اضافه شود؟'))return;
+
     for(const raw of restored){
-      const item=normalizeItem(raw);if(!item.name)continue;
+      const item=normalizeItem(raw);
+      if(!item.name)continue;
+
       const success=await sendToServer({action:'add',item});
       if(!success)throw new Error('ثبت یکی از مواد انجام نشد');
     }
+
     showToast('بازیابی اطلاعات انجام شد');
-  }catch(error){showToast(error.message||'فایل پشتیبان معتبر نیست')}
-  finally{event.target.value=''}
-}
-async function refreshData(){
-  if(!getToken())return;
-  try{await loadFromServer();showToast('اطلاعات به‌روز شد')}
-  catch(error){console.error('خطا در به‌روزرسانی اطلاعات:',error);showToast(error.message||'دریافت اطلاعات ناموفق بود')}
+
+  }catch(error){
+    showToast(error.message||'فایل پشتیبان معتبر نیست');
+  }finally{
+    event.target.value='';
+  }
 }
 
-/* ==========================
-   پنل مدیریت کاربران
-========================== */
+async function refreshData(){
+  if(!getToken())return;
+
+  try{
+    await loadFromServer();
+    showToast('اطلاعات به‌روز شد');
+  }catch(error){
+    console.error('خطا در به‌روزرسانی اطلاعات:',error);
+    showToast(error.message||'دریافت اطلاعات ناموفق بود');
+  }
+}
+
+/* پنل مدیریت کاربران */
 async function openAdminPanel(){
   if(!isAdmin())return showToast('فقط مدیر اجازه دسترسی دارد');
-  document.getElementById('menu').classList.remove('show');
+
   document.getElementById('adminPanelBg').classList.add('show');
   await loadAdminPanel();
 }
-function closeAdminPanel(){document.getElementById('adminPanelBg').classList.remove('show')}
-function adminPanelBackdrop(event){if(event.target.id==='adminPanelBg')closeAdminPanel()}
+
+function closeAdminPanel(){
+  document.getElementById('adminPanelBg').classList.remove('show');
+}
+
+function adminPanelBackdrop(event){
+  if(event.target.id==='adminPanelBg')closeAdminPanel();
+}
 
 async function loadAdminPanel(){
   if(!isAdmin())return;
+
   const list=document.getElementById('adminUsersList');
   list.innerHTML='<div class="admin-empty">در حال دریافت اطلاعات...</div>';
+
   try{
     const [usersResult,settingsResult]=await Promise.all([
       apiRequest({action:'adminListUsers',token:getToken()}),
       apiRequest({action:'adminGetSettings',token:getToken()})
     ]);
+
     systemSettings=settingsResult.settings||{globalLock:false};
+
     const checkbox=document.getElementById('globalLockCheckbox');
     checkbox.checked=!!systemSettings.globalLock;
+
     document.getElementById('globalLockStatus').textContent=
       systemSettings.globalLock?'قفل سراسری فعال است.':'قفل سراسری غیرفعال است.';
+
     const users=usersResult.users||usersResult.data||[];
     renderAdminUsers(users);
+
   }catch(error){
     list.innerHTML='<div class="admin-empty">'+escapeHTML(error.message||'دریافت اطلاعات ناموفق بود')+'</div>';
   }
@@ -939,20 +1300,29 @@ async function loadAdminPanel(){
 
 function renderAdminUsers(users){
   const list=document.getElementById('adminUsersList');
-  if(!users.length){list.innerHTML='<div class="admin-empty">کاربری ثبت نشده است</div>';return}
+
+  if(!users.length){
+    list.innerHTML='<div class="admin-empty">کاربری ثبت نشده است</div>';
+    return;
+  }
+
   list.innerHTML='';
+
   users.forEach(user=>{
     const permissions=user.permissions||{};
     const self=String(user.id)===String(currentUser.id);
     const statusNames={pending:'در انتظار تأیید',active:'فعال',disabled:'غیرفعال'};
     const requestNames={none:'درخواستی ثبت نشده',pending:'در انتظار بررسی',approved:'تأیید شده',rejected:'رد شده'};
+
     const card=document.createElement('div');
     card.className='admin-user';
+
     card.innerHTML=`
       <div class="admin-user-title">
         <strong>${escapeHTML(user.name||'بدون نام')}</strong>
         <small>${escapeHTML(user.username||'')}</small>
       </div>
+
       <div class="admin-controls">
         <label>وضعیت حساب
           <select data-status>
@@ -961,6 +1331,7 @@ function renderAdminUsers(users){
             <option value="disabled">غیرفعال</option>
           </select>
         </label>
+
         <label>نقش کاربر
           <select data-role>
             <option value="user">کاربر عادی</option>
@@ -968,9 +1339,12 @@ function renderAdminUsers(users){
           </select>
         </label>
       </div>
+
       <div class="admin-status">وضعیت: ${escapeHTML(statusNames[user.status]||user.status||'نامشخص')} · نقش: ${user.role==='admin'?'مدیر':'کاربر عادی'}</div>
       <div class="admin-status">درخواست ادمین: ${escapeHTML(requestNames[user.adminRequest]||user.adminRequest||'نامشخص')}</div>
+
       <div class="admin-permission-title">مجوزهای کاربر</div>
+
       <div class="admin-controls">
         <label><input type="checkbox" data-permission="notifications"> دریافت اعلان</label>
         <label><input type="checkbox" data-permission="view"> مشاهده مواد</label>
@@ -979,93 +1353,138 @@ function renderAdminUsers(users){
         <label><input type="checkbox" data-permission="stock"> تغییر موجودی</label>
         <label><input type="checkbox" data-permission="delete"> حذف ماده</label>
       </div>
+
       <div class="admin-actions">
         <button class="primary" data-save>ذخیره تغییرات</button>
         <button data-approve>تأیید درخواست ادمین</button>
         <button class="danger" data-reject>رد درخواست ادمین</button>
       </div>
+
       ${self?'<div class="admin-status">برای جلوگیری از قفل شدن حساب، تغییر نقش، وضعیت و مجوزهای حساب مدیر فعلی از این بخش غیرفعال است.</div>':''}
     `;
-    const status=card.querySelector('[data-status]'),role=card.querySelector('[data-role]');
-    status.value=user.status||'pending';role.value=user.role||'user';
+
+    const status=card.querySelector('[data-status]');
+    const role=card.querySelector('[data-role]');
+
+    status.value=user.status||'pending';
+    role.value=user.role||'user';
+
     card.querySelectorAll('[data-permission]').forEach(input=>{
       input.checked=permissions[input.dataset.permission]===true;
     });
+
     if(self){
-      status.disabled=true;role.disabled=true;
+      status.disabled=true;
+      role.disabled=true;
       card.querySelectorAll('[data-permission]').forEach(input=>input.disabled=true);
       card.querySelector('[data-save]').disabled=true;
       card.querySelector('[data-approve]').disabled=true;
       card.querySelector('[data-reject]').disabled=true;
     }
+
     if(user.adminRequest!=='pending'){
       card.querySelector('[data-approve]').disabled=true;
       card.querySelector('[data-reject]').disabled=true;
     }
+
     card.querySelector('[data-save]').onclick=()=>saveAdminUser(card,user.id);
     card.querySelector('[data-approve]').onclick=()=>updateAdminUser(user.id,{adminRequest:'approved'});
     card.querySelector('[data-reject]').onclick=()=>updateAdminUser(user.id,{adminRequest:'rejected'});
+
     list.appendChild(card);
   });
 }
+
 async function saveAdminUser(card,userId){
   const permissions={};
+
   card.querySelectorAll('[data-permission]').forEach(input=>{
     permissions[input.dataset.permission]=input.checked;
   });
+
   await updateAdminUser(userId,{
     status:card.querySelector('[data-status]').value,
     role:card.querySelector('[data-role]').value,
     permissions
   });
 }
+
 async function updateAdminUser(userId,changes){
   try{
     await apiRequest({action:'adminUpdateUser',token:getToken(),userId,...changes});
     showToast('تغییرات کاربر ذخیره شد');
     await loadAdminPanel();
-  }catch(error){showToast(error.message||'ذخیره تغییرات ناموفق بود')}
+  }catch(error){
+    showToast(error.message||'ذخیره تغییرات ناموفق بود');
+  }
 }
+
 async function changeGlobalLock(enabled){
   if(!isAdmin())return;
+
   const checkbox=document.getElementById('globalLockCheckbox');
   checkbox.disabled=true;
+
   try{
     const result=await apiRequest({action:'adminUpdateSettings',token:getToken(),globalLock:enabled});
+
     systemSettings=result.settings||{globalLock:enabled};
     systemSettings.globalLock=enabled;
-    updateLockState();renderItems();
-    document.getElementById('globalLockStatus').textContent=enabled?'قفل سراسری فعال شد.':'قفل سراسری غیرفعال شد.';
+
+    updateLockState();
+    renderItems();
+
+    document.getElementById('globalLockStatus').textContent=
+      enabled?'قفل سراسری فعال شد.':'قفل سراسری غیرفعال شد.';
+
     showToast(enabled?'قفل سراسری فعال شد':'قفل سراسری غیرفعال شد');
+
   }catch(error){
     checkbox.checked=!enabled;
     showToast(error.message||'تغییر قفل انجام نشد');
-  }finally{checkbox.disabled=false}
+  }finally{
+    checkbox.disabled=false;
+  }
 }
+
 async function requestAdminAccess(){
-  document.getElementById('menu').classList.remove('show');
   if(!currentUser||isAdmin())return showToast('حساب شما از قبل مدیر است');
+
   if(!confirm('درخواست دسترسی ادمین برای مدیر آزمایشگاه ارسال شود؟'))return;
+
   try{
     await apiRequest({action:'requestAdmin',token:getToken()});
     showToast('درخواست شما برای مدیر ارسال شد');
-  }catch(error){showToast(error.message||'ثبت درخواست ناموفق بود')}
+  }catch(error){
+    showToast(error.message||'ثبت درخواست ناموفق بود');
+  }
 }
 
+/* بررسی ورود کاربر */
 async function initialize(){
   const token=getToken();
-  if(!token){document.body.classList.remove('authenticated');return}
+
+  if(!token){
+    document.body.classList.remove('authenticated');
+    return;
+  }
+
   loadDismissedPurchaseNotices();
+
   try{
     setStatus('در حال بررسی ورود...');
+
     const result=await apiRequest({action:'me',token});
+
     currentUser=result.user||null;
     currentPermissions=result.permissions||currentPermissions;
     systemSettings=result.settings||{globalLock:false};
+
     if(!currentUser)throw new Error('اطلاعات کاربر از سرور دریافت نشد');
 
     document.getElementById('adminPanelMenuButton').style.display=isAdmin()?'block':'none';
-    document.getElementById('requestAdminMenuButton').style.display=isAdmin()?'none':'block';
+    document.getElementById('requestAdminMenuButton').style.display=isAdmin()?'none':'flex';
+    document.getElementById('sideAdminTitle').style.display=isAdmin()?'block':'none';
 
     updateLockState();
     document.body.classList.add('authenticated');
@@ -1077,24 +1496,35 @@ async function initialize(){
     }else{
       await loadFromServer();
     }
+
     document.getElementById('authMessage').textContent='';
+
   }catch(error){
     sessionStorage.removeItem(TOKEN_KEY);
     currentUser=null;
     document.body.classList.remove('authenticated');
-    document.getElementById('authMessage').textContent=error.message||'نشست معتبر نیست یا ارتباط با سرور برقرار نشد؛ دوباره وارد شوید';
+
+    document.getElementById('authMessage').textContent=
+      error.message||'نشست معتبر نیست یا ارتباط با سرور برقرار نشد؛ دوباره وارد شوید';
+
     console.error('خطا در بررسی نشست:',error);
   }
 }
 
+/* به‌روزرسانی خودکار */
 setInterval(async()=>{
   if(!getToken()||loading||document.hidden||!document.body.classList.contains('authenticated'))return;
+
   loading=true;
+
   try{
     if(!can('view'))return;
     await loadFromServer();
-  }catch(error){console.log('خطا در به‌روزرسانی خودکار:',error)}
-  finally{loading=false}
+  }catch(error){
+    console.log('خطا در به‌روزرسانی خودکار:',error);
+  }finally{
+    loading=false;
+  }
 },15000);
 
 document.addEventListener('visibilitychange',()=>{
@@ -1103,99 +1533,5 @@ document.addEventListener('visibilitychange',()=>{
 
 initialize();
 </script>
-  <!-- پس زمینه پنل -->
-<div
-  class="side-panel-overlay"
-  id="sidePanelOverlay"
-  onclick="closeSidePanel()">
-</div>
-
-<!-- پنل کناری -->
-<div class="side-panel" id="sidePanel">
-
-  <div class="side-panel-header">
-    <strong>تنظیمات آزمایشگاه</strong>
-
-    <button
-      class="side-panel-close"
-      onclick="closeSidePanel()">
-      ×
-    </button>
-  </div>
-
-  <div class="side-panel-content">
-
-    <div class="side-panel-title">مدیریت انبار</div>
-
-    <button class="side-panel-item" onclick="closeSidePanel(); changeStockStep()">
-      <span class="side-panel-icon">↕</span>
-      تغییر گام موجودی
-    </button>
-
-    <button class="side-panel-item" onclick="closeSidePanel(); toggleDeleteMode()">
-      <span class="side-panel-icon">⌫</span>
-      حذف مواد
-    </button>
-
-    <button class="side-panel-item" onclick="closeSidePanel(); backupData()">
-      <span class="side-panel-icon">↓</span>
-      پشتیبان‌گیری
-    </button>
-
-    <button class="side-panel-item" onclick="closeSidePanel(); restoreData()">
-      <span class="side-panel-icon">↑</span>
-      بازیابی اطلاعات
-    </button>
-
-    <button class="side-panel-item" onclick="closeSidePanel(); refreshData()">
-      <span class="side-panel-icon">⟳</span>
-      به‌روزرسانی اطلاعات
-    </button>
-
-    <div class="side-panel-title">حساب کاربری</div>
-
-    <button class="side-panel-item" onclick="closeSidePanel(); toggleLock()">
-      <span class="side-panel-icon">♙</span>
-      قفل صفحه
-    </button>
-
-    <button
-      class="side-panel-item"
-      id="sideRequestAdmin"
-      style="display:none"
-      onclick="closeSidePanel(); requestAdminRole()">
-      <span class="side-panel-icon">♔</span>
-      درخواست دسترسی ادمین
-    </button>
-
-    <div class="side-panel-title" id="sideAdminTitle" style="display:none">
-      مدیریت سیستم
-    </div>
-
-    <button
-      class="side-panel-item"
-      id="sideAdminButton"
-      style="display:none"
-      onclick="closeSidePanel(); openAdminPanel()">
-      <span class="side-panel-icon">⚙</span>
-      مدیریت کاربران و تنظیمات
-    </button>
-
-  </div>
-
-  <div class="side-panel-footer">
-
-    <button
-      class="side-panel-item logout"
-      onclick="closeSidePanel(); logout()">
-
-      <span class="side-panel-icon">⇥</span>
-      خروج از حساب
-
-    </button>
-
-  </div>
-
-</div>
 </body>
 </html>
