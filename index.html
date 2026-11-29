@@ -1208,13 +1208,28 @@ function renderItems() {
         ? selectForDelete(item.id)
         : openEdit(item.id);
 
-    card.innerHTML = `
-      <button class="purchase-alert-button"
-        type="button"
-        title="تنظیم هشدار خرید"
-        aria-label="تنظیم هشدار خرید">!</button>
+  const hasThreshold =
+  item.purchaseThreshold !== null &&
+  item.purchaseThreshold !== undefined &&
+  item.purchaseThreshold !== '';
 
-      <h3>${escapeHTML(item.name)}</h3>
+const showAlertIcon =
+  !hasThreshold ||
+  (
+    Number.isFinite(Number(item.purchaseThreshold)) &&
+    Number(item.stock) <= Number(item.purchaseThreshold) &&
+    !item.purchasePurchased
+  );
+
+card.innerHTML = `
+  ${showAlertIcon ? `
+    <button class="purchase-alert-button"
+      type="button"
+      title="تنظیم هشدار خرید"
+      aria-label="تنظیم هشدار خرید">!</button>
+  ` : ''}
+
+  <h3>${escapeHTML(item.name)}</h3>
 
       <div class="stock">
         ${Number(item.stock).toLocaleString('fa-IR')}
