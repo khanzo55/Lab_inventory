@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -27,8 +28,21 @@ header h1{font-size:22px;margin:0;color:#24577f}
 .search:focus,input:focus,select:focus{border-color:#65a9e8;box-shadow:0 0 0 3px #65a9e822}
 .status{font-size:12px;color:#738397;margin:0 2px 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}
-.card{background:white;min-height:145px;border:1px solid #e5ebf1;border-radius:15px;padding:13px;padding-top:39px;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
-.card:hover{background:#eaf5ff;border-color:#b8dcfa;transform:translateY(-2px)}
+
+/* کارت‌های مواد با رنگ آبی هماهنگ با سربرگ */
+.card{
+  background:#eaf5ff;
+  min-height:145px;
+  border:1px solid #d5e9f8;
+  border-radius:15px;
+  padding:13px;
+  padding-top:39px;
+  cursor:pointer;
+  transition:.15s;
+  position:relative;
+  overflow:hidden
+}
+.card:hover{background:#dceeff;border-color:#b8dcfa;transform:translateY(-2px)}
 .card.selected{background:#fff0f0;border:2px solid #e35b5b}
 .card.purchase-done{background:#effaf2;border-color:#b9e5c4}
 .card.purchase-done:hover{background:#e4f6e9;border-color:#a6dcb5}
@@ -73,7 +87,7 @@ header h1{font-size:22px;margin:0;color:#24577f}
   max-width:410px;
   min-height:490px;
   margin:65px auto;
-  padding:25px 25px 155px;
+  padding:25px 25px 20px;
   background:white;
   border:1px solid #e5ebf1;
   border-radius:20px;
@@ -130,26 +144,29 @@ header h1{font-size:22px;margin:0;color:#24577f}
   overflow-wrap:anywhere;
 }
 
-/* تصویر ظروف آزمایشگاهی در پایین پنل */
+/* ظروف آزمایشگاهی زیر نوشته سازنده */
 .lab-decoration{
-  position:absolute;
-  right:10px;
-  bottom:5px;
+  display:block;
+  position:relative;
+  right:auto;
+  bottom:auto;
   width:145px;
-  height:145px;
+  height:125px;
+  margin:5px auto 0;
   z-index:1;
   pointer-events:none;
   opacity:.95;
 }
 
-/* نوشته سازنده */
+/* نوشته سازنده دقیقاً زیر دکمه ثبت‌نام */
 .login-footer{
-  position:absolute;
-  bottom:24px;
-  left:15px;
-  width:calc(100% - 165px);
+  position:relative;
+  bottom:auto;
+  left:auto;
+  width:100%;
   text-align:center;
-  padding:10px 5px;
+  padding:8px 5px 0;
+  margin:0;
   color:#8da4ba;
   font-size:12px;
   font-family:Arial,sans-serif;
@@ -326,20 +343,19 @@ body.authenticated #authScreen{display:none}
   #authScreen{
     margin:35px 14px;
     min-height:470px;
-    padding:22px 20px 145px;
+    padding:22px 20px 25px;
   }
 
   .lab-decoration{
     width:120px;
-    height:120px;
-    right:5px;
+    height:110px;
+    margin:5px auto 0;
   }
 
   .login-footer{
-    width:calc(100% - 135px);
-    left:8px;
-    bottom:20px;
+    width:100%;
     font-size:11px;
+    padding-top:8px;
   }
 }
 
@@ -353,7 +369,24 @@ body.authenticated #authScreen{display:none}
 
 <div id="authScreen">
 
-  <svg class="lab-decoration" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg">
+  <h2 id="authTitle">ورود به آزمایشگاه</h2>
+
+  <div id="registerFields" style="display:none">
+    <input id="authName" placeholder="نام و نام خانوادگی" autocomplete="name">
+  </div>
+
+  <input id="authUsername" placeholder="نام کاربری" autocomplete="username">
+  <input id="authPassword" type="password" placeholder="رمز عبور" autocomplete="current-password">
+
+  <button id="authSubmitButton" onclick="submitAuth()">ورود</button>
+
+  <div id="authMessage"></div>
+
+  <button class="secondary" id="switchAuth" onclick="switchAuthMode()">ساخت حساب کاربری جدید</button>
+
+  <div class="login-footer">Created by Ashkan</div>
+
+  <svg class="lab-decoration" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <linearGradient id="glassColor" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#eaf6ff"/>
@@ -384,21 +417,6 @@ body.authenticated #authScreen{display:none}
     <path d="M91 31 Q83 40 91 47 Q99 40 91 31Z" fill="#83c5ed" opacity=".8"/>
   </svg>
 
-  <h2 id="authTitle">ورود به آزمایشگاه</h2>
-
-  <div id="registerFields" style="display:none">
-    <input id="authName" placeholder="نام و نام خانوادگی" autocomplete="name">
-  </div>
-
-  <input id="authUsername" placeholder="نام کاربری" autocomplete="username">
-  <input id="authPassword" type="password" placeholder="رمز عبور" autocomplete="current-password">
-
-  <button id="authSubmitButton" onclick="submitAuth()">ورود</button>
-  <button class="secondary" id="switchAuth" onclick="switchAuthMode()">ساخت حساب کاربری جدید</button>
-
-  <div id="authMessage"></div>
-
-  <div class="login-footer">Created by Ashkan</div>
 </div>
 
 <header>
