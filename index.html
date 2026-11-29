@@ -572,10 +572,55 @@ async function saveItem() {
   }
 }
 
+
 async function adjustStock(id, delta) {
   if (locked) return showToast('تغییرات قفل است');
-  await sendToServer({ action: 'adjust', id, delta });
+
+  const item = items.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!item) return;
+
+  const oldStock = Number(item.stock) || 0;
+  const change = Number(delta);
+  const newStock = Math.round((oldStock + change) * 1000000) / 1000000;
+
+  if (newStock < 0) {
+    return showToast('موجودی نمی‌تواند منفی شود');
+  }
+
+  // تغییر فوری موجودی روی صفحه
+  item.stock = newStock;
+
+  saveLocalBackup();
+  renderItems();
+
+  // ارسال تغییر به سرور
+  const success = await sendToServer({
+    action: 'adjust',
+    id,
+    delta: change
+  });
+
+  // در صورت خطا، تغییر را برگردان
+  if (!success) {
+    const currentItem = items.find(
+      item => String(item.id) === String(id)
+    );
+
+    if (currentItem) {
+      currentItem.stock = Math.max(
+        0,
+        Number(currentItem.stock) - change
+      );
+    }
+
+    saveLocalBackup();
+    renderItems();
+  }
 }
+
 
 function toggleDeleteMode() {
   if (locked) {
