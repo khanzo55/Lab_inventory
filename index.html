@@ -104,6 +104,129 @@ body.authenticated #authScreen{display:none}
 .admin-status{font-size:11px;color:#7a8b9b;margin-top:8px;line-height:2}
 .admin-permission-title{margin-top:13px;font-size:12px;color:#24577f;font-weight:bold}
 @media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  /* پنل کناری تنظیمات */
+.side-panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 45, 65, 0.35);
+  backdrop-filter: blur(3px);
+  z-index: 9998;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+}
+
+.side-panel-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 310px;
+  max-width: 88%;
+  height: 100%;
+  background: #fff;
+  z-index: 9999;
+  box-shadow: -8px 0 30px rgba(30, 70, 110, 0.12);
+  transform: translateX(105%);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.side-panel.show {
+  transform: translateX(0);
+}
+
+.side-panel-header {
+  padding: 23px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #edf2f7;
+  background: #f7fbff;
+}
+
+.side-panel-header strong {
+  font-size: 17px;
+  color: #28577e;
+}
+
+.side-panel-close {
+  border: none;
+  background: #eaf3fb;
+  color: #397caf;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.side-panel-content {
+  padding: 15px;
+  flex: 1;
+}
+
+.side-panel-title {
+  color: #91a2b3;
+  font-size: 11px;
+  font-weight: bold;
+  margin: 18px 8px 9px;
+}
+
+.side-panel-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #43586d;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: right;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.side-panel-item:hover {
+  background: #edf6ff;
+  color: #2679b7;
+}
+
+.side-panel-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #edf5fc;
+  color: #438fc9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.side-panel-footer {
+  padding: 15px;
+  border-top: 1px solid #edf2f7;
+}
+
+.side-panel-item.logout {
+  color: #c65a5a;
+}
+
+.side-panel-item.logout .side-panel-icon {
+  background: #fff0f0;
+  color: #c65a5a;
+}
 </style>
 </head>
 <body>
@@ -123,20 +246,85 @@ body.authenticated #authScreen{display:none}
 
 <header>
   <h1>آزمایشگاه</h1>
+
   <div class="menu-wrap">
-    <button class="menu-button" onclick="toggleMenu()">⋮</button>
-    <div class="menu" id="menu">
-      <button onclick="setStockStep()">تنظیم مقدار افزایش و کاهش موجودی</button>
-      <button onclick="toggleDeleteMode()">انتخاب برای حذف</button>
-      <button onclick="toggleLock()" id="lockButton">قفل تغییرات</button>
-      <button onclick="backupData()">پشتیبان‌گیری</button>
-      <button onclick="document.getElementById('restoreFile').click()">بازیابی پشتیبان</button>
-      <button onclick="refreshData()">به‌روزرسانی اطلاعات</button>
-      <button id="requestAdminMenuButton" style="display:none" onclick="requestAdminAccess()">درخواست دسترسی ادمین</button>
-      <button id="adminPanelMenuButton" style="display:none" onclick="openAdminPanel()">پنل مدیریت</button>
-    </div>
+    <button class="menu-button" onclick="openSidePanel()">⋮</button>
   </div>
 </header>
+  <div class="side-panel-overlay"
+     id="sidePanelOverlay"
+     onclick="closeSidePanel()">
+</div>
+
+<div class="side-panel" id="sidePanel">
+
+  <div class="side-panel-header">
+    <strong>تنظیمات آزمایشگاه</strong>
+    <button class="side-panel-close" onclick="closeSidePanel()">×</button>
+  </div>
+
+  <div class="side-panel-content">
+
+    <div class="side-panel-title">مدیریت انبار</div>
+
+    <button class="side-panel-item" onclick="closeSidePanel(); setStockStep()">
+      <span class="side-panel-icon">↕</span>
+      تنظیم مقدار افزایش و کاهش موجودی
+    </button>
+
+    <button class="side-panel-item" onclick="closeSidePanel(); toggleDeleteMode()">
+      <span class="side-panel-icon">⌫</span>
+      انتخاب برای حذف
+    </button>
+
+    <button class="side-panel-item" onclick="closeSidePanel(); backupData()">
+      <span class="side-panel-icon">↓</span>
+      پشتیبان‌گیری
+    </button>
+
+    <button class="side-panel-item"
+            onclick="closeSidePanel(); document.getElementById('restoreFile').click()">
+      <span class="side-panel-icon">↑</span>
+      بازیابی پشتیبان
+    </button>
+
+    <button class="side-panel-item" onclick="closeSidePanel(); refreshData()">
+      <span class="side-panel-icon">⟳</span>
+      به‌روزرسانی اطلاعات
+    </button>
+
+    <div class="side-panel-title">حساب کاربری</div>
+
+    <button class="side-panel-item" onclick="closeSidePanel(); toggleLock()" id="sideLockButton">
+      <span class="side-panel-icon">♙</span>
+      قفل تغییرات
+    </button>
+
+    <button class="side-panel-item"
+            id="requestAdminMenuButton"
+            style="display:none"
+            onclick="closeSidePanel(); requestAdminAccess()">
+      <span class="side-panel-icon">♔</span>
+      درخواست دسترسی ادمین
+    </button>
+
+    <div class="side-panel-title"
+         id="sideAdminTitle"
+         style="display:none">
+      مدیریت سیستم
+    </div>
+
+    <button class="side-panel-item"
+            id="adminPanelMenuButton"
+            style="display:none"
+            onclick="closeSidePanel(); openAdminPanel()">
+      <span class="side-panel-icon">⚙</span>
+      پنل مدیریت
+    </button>
+
+  </div>
+
+</div>
 
 <main class="container">
   <input class="search" id="search" placeholder="جست‌وجوی نام ماده..." oninput="renderItems()">
@@ -234,6 +422,20 @@ body.authenticated #authScreen{display:none}
 <div id="toast"></div>
 
 <script>
+
+  function openSidePanel() {
+  document.getElementById('sidePanel').classList.add('show');
+  document.getElementById('sidePanelOverlay').classList.add('show');
+
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSidePanel() {
+  document.getElementById('sidePanel').classList.remove('show');
+  document.getElementById('sidePanelOverlay').classList.remove('show');
+
+  document.body.style.overflow = '';
+}
 'use strict';
 
 const API_URL='https://script.google.com/macros/s/AKfycbzNpenH5JLsutLrmHWwd-7DA5IYXdRO4n0a1ARn0M_rQ3dReoJvdbAcLdVRNfnJG_ol/exec';
@@ -901,5 +1103,99 @@ document.addEventListener('visibilitychange',()=>{
 
 initialize();
 </script>
+  <!-- پس زمینه پنل -->
+<div
+  class="side-panel-overlay"
+  id="sidePanelOverlay"
+  onclick="closeSidePanel()">
+</div>
+
+<!-- پنل کناری -->
+<div class="side-panel" id="sidePanel">
+
+  <div class="side-panel-header">
+    <strong>تنظیمات آزمایشگاه</strong>
+
+    <button
+      class="side-panel-close"
+      onclick="closeSidePanel()">
+      ×
+    </button>
+  </div>
+
+  <div class="side-panel-content">
+
+    <div class="side-panel-title">مدیریت انبار</div>
+
+    <button class="side-panel-item" onclick="closeSidePanel(); changeStockStep()">
+      <span class="side-panel-icon">↕</span>
+      تغییر گام موجودی
+    </button>
+
+    <button class="side-panel-item" onclick="closeSidePanel(); toggleDeleteMode()">
+      <span class="side-panel-icon">⌫</span>
+      حذف مواد
+    </button>
+
+    <button class="side-panel-item" onclick="closeSidePanel(); backupData()">
+      <span class="side-panel-icon">↓</span>
+      پشتیبان‌گیری
+    </button>
+
+    <button class="side-panel-item" onclick="closeSidePanel(); restoreData()">
+      <span class="side-panel-icon">↑</span>
+      بازیابی اطلاعات
+    </button>
+
+    <button class="side-panel-item" onclick="closeSidePanel(); refreshData()">
+      <span class="side-panel-icon">⟳</span>
+      به‌روزرسانی اطلاعات
+    </button>
+
+    <div class="side-panel-title">حساب کاربری</div>
+
+    <button class="side-panel-item" onclick="closeSidePanel(); toggleLock()">
+      <span class="side-panel-icon">♙</span>
+      قفل صفحه
+    </button>
+
+    <button
+      class="side-panel-item"
+      id="sideRequestAdmin"
+      style="display:none"
+      onclick="closeSidePanel(); requestAdminRole()">
+      <span class="side-panel-icon">♔</span>
+      درخواست دسترسی ادمین
+    </button>
+
+    <div class="side-panel-title" id="sideAdminTitle" style="display:none">
+      مدیریت سیستم
+    </div>
+
+    <button
+      class="side-panel-item"
+      id="sideAdminButton"
+      style="display:none"
+      onclick="closeSidePanel(); openAdminPanel()">
+      <span class="side-panel-icon">⚙</span>
+      مدیریت کاربران و تنظیمات
+    </button>
+
+  </div>
+
+  <div class="side-panel-footer">
+
+    <button
+      class="side-panel-item logout"
+      onclick="closeSidePanel(); logout()">
+
+      <span class="side-panel-icon">⇥</span>
+      خروج از حساب
+
+    </button>
+
+  </div>
+
+</div>
 </body>
 </html>
