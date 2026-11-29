@@ -507,11 +507,10 @@ function dismissPurchaseNotice() {
 
   const id = String(activePurchaseNoticeId);
 
-  // فقط برای جلوگیری از نمایش مجدد در همین بارگذاری صفحه
   dismissedPurchaseIds.add(id);
-
   queuedPurchaseIds.delete(id);
-  activePurchaseId = null;
+
+  activePurchaseNoticeId = null;
 
   document.getElementById('purchaseNoticeBg').classList.remove('show');
 
