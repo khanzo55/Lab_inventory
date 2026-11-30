@@ -10,7 +10,14 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f4f7fb;color:#263445;font-family:Tahoma,Arial,sans-serif}
 
-header{background:#dceeff;padding:22px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px #0000000c}
+header{
+  background:#dceeff;
+  padding:27px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 2px 8px #0000000c
+}
 header h1{font-size:22px;margin:0;color:#24577f}
 .menu-wrap{position:relative}
 
@@ -33,7 +40,7 @@ header h1{font-size:22px;margin:0;color:#24577f}
 .card{
   background:#eaf5ff;
   min-height:145px;
-  border:1px solid #d5e9f8;
+  border:2px solid #9BC8EB;
   border-radius:15px;
   padding:13px;
   padding-top:39px;
@@ -42,18 +49,63 @@ header h1{font-size:22px;margin:0;color:#24577f}
   position:relative;
   overflow:hidden
 }
-.card:hover{background:#dceeff;border-color:#b8dcfa;transform:translateY(-2px)}
-.card.selected{background:#fff0f0;border:2px solid #e35b5b}
-.card.purchase-done{background:#effaf2;border-color:#b9e5c4}
-.card.purchase-done:hover{background:#e4f6e9;border-color:#a6dcb5}
-.card h3{font-size:14px;margin:0 0 12px;line-height:1.8;overflow-wrap:anywhere}
-.stock{font-size:20px;font-weight:bold;color:#286b9e;direction:ltr;text-align:right}
-.unit{color:#7c8b99;font-size:12px;margin-top:4px}
-.location{color:#8794a2;font-size:11px;margin-top:10px}
-.quick-actions{display:flex;gap:6px;margin-top:10px}
-.quick-actions button{flex:1;border:1px solid #dce6ef;border-radius:8px;background:#f7fbff;padding:5px;cursor:pointer;font-size:15px}
-.quick-actions button:hover{background:#dceeff}
-
+.card:hover{
+  background:#dceeff;
+  border-color:#8BBCE3;
+  transform:translateY(-2px)
+}
+.card.selected{
+  background:#fff0f0;
+  border:2px solid #e35b5b
+}
+.card.purchase-done{
+  background:#effaf2;
+  border:2px solid #b9e5c4
+}
+.card.purchase-done:hover{
+  background:#e4f6e9;
+  border-color:#a6dcb5
+}
+.card h3{
+  font-size:14px;
+  margin:0 0 12px;
+  line-height:1.8;
+  overflow-wrap:anywhere
+}
+.stock{
+  font-size:20px;
+  font-weight:bold;
+  color:#286b9e;
+  direction:ltr;
+  text-align:right
+}
+.unit{
+  color:#7c8b99;
+  font-size:12px;
+  margin-top:4px
+}
+.location{
+  color:#8794a2;
+  font-size:11px;
+  margin-top:10px
+}
+.quick-actions{
+  display:flex;
+  gap:6px;
+  margin-top:10px
+}
+.quick-actions button{
+  flex:1;
+  border:1px solid #dce6ef;
+  border-radius:8px;
+  background:#f7fbff;
+  padding:5px;
+  cursor:pointer;
+  font-size:15px
+}
+.quick-actions button:hover{
+  background:#dceeff
+}
 .purchase-alert-button{position:absolute;top:9px;right:10px;width:25px;height:25px;border:0;border-radius:50%;background:#e65353;color:white;font-size:15px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #e6535340;z-index:2}
 .add-button{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:72px;height:48px;border-radius:30px;background:#438fc9;color:white;border:none;font-size:30px;cursor:pointer;box-shadow:0 4px 15px #438fc955;z-index:10}
 .delete-bar{display:none;position:fixed;bottom:24px;right:15px;left:15px;max-width:450px;margin:auto;background:white;padding:12px;border-radius:14px;box-shadow:0 3px 20px #0002;z-index:11;align-items:center;justify-content:space-between;gap:8px}
