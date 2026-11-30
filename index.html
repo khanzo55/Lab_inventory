@@ -448,6 +448,39 @@ body.authenticated #authScreen{display:none}
 @media(max-width:420px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+  /* درشت‌تر و پررنگ‌تر شدن نام مواد */
+.card h3{
+  font-size:16px !important;
+  font-weight:700 !important;
+  line-height:1.9;
+  color:#263f55;
+  min-height:50px;
+}
+
+/* درشت‌تر شدن مقدار موجودی */
+.card .stock{
+  font-size:23px !important;
+  font-weight:800 !important;
+  color:#245f91;
+}
+
+/* رنگ و ظاهر دکمه‌های مثبت و منفی */
+.card .quick-actions button{
+  background:#dceeff !important;
+  border:2px solid #8BBCE3 !important;
+  color:#245f91 !important;
+  border-radius:21px;
+  width:68px;
+  height:42px;
+  font-size:20px;
+  font-weight:bold;
+  box-shadow:0 2px 5px #438fc91c;
+}
+
+.card .quick-actions button:hover{
+  background:#c9e4fa !important;
+  border-color:#6fa9d8 !important;
+}
 </style>
 </head>
 
