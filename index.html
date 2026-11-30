@@ -869,7 +869,12 @@ body[data-theme="dark"] .purchase-notice-body{
 
   <div class="side-panel-content">
     <div class="side-panel-title">مدیریت انبار</div>
-    <div class="side-panel-title">ظاهر برنامه</div>
+
+<button class="side-panel-item" onclick="closeSidePanel(); openHistory()">
+  تاریخچه مصرف مواد
+</button>
+
+<div class="side-panel-title">ظاهر برنامه</div>
 
 <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)">
   <option value="blue">آبی</option>
@@ -1017,6 +1022,40 @@ body[data-theme="dark"] .purchase-notice-body{
     <div class="modal-actions">
       <button class="close" onclick="closeAdminPanel()">بستن</button>
       <button class="save" onclick="loadAdminPanel()">به‌روزرسانی کاربران</button>
+    </div>
+  </div>
+</div>
+  <!-- پنجره تاریخچه مصرف مواد -->
+<div class="modal-bg" id="historyModalBg" onclick="historyBackdrop(event)">
+  <div class="modal" style="max-width:750px;width:100%">
+    <h2>تاریخچه مصرف مواد</h2>
+
+    <div id="historyStatus" class="admin-status">
+      در حال دریافت تاریخچه...
+    </div>
+
+    <div style="overflow-x:auto;margin-top:15px">
+      <table style="width:100%;border-collapse:collapse;min-width:560px;font-size:12px;text-align:center">
+        <thead>
+          <tr style="background:var(--soft-bg);color:var(--primary-dark)">
+            <th style="padding:12px;border:1px solid var(--border-color)">تاریخ و ساعت</th>
+            <th style="padding:12px;border:1px solid var(--border-color)">نام کاربر</th>
+            <th style="padding:12px;border:1px solid var(--border-color)">نام ماده</th>
+            <th style="padding:12px;border:1px solid var(--border-color)">مقدار مصرف</th>
+          </tr>
+        </thead>
+
+        <tbody id="historyTableBody">
+          <tr>
+            <td colspan="4" style="padding:25px">در حال دریافت اطلاعات...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="modal-actions">
+      <button class="close" onclick="closeHistory()">بستن</button>
+      <button class="save" id="historyRefreshButton" onclick="loadHistory()">به‌روزرسانی</button>
     </div>
   </div>
 </div>
@@ -1914,6 +1953,144 @@ async function refreshData(){
   }catch(error){
     console.error('خطا در به‌روزرسانی اطلاعات:',error);
     showToast(error.message||'دریافت اطلاعات ناموفق بود');
+  }
+}
+  /* تاریخچه مصرف مواد */
+
+function openHistory(){
+  if(!currentUser){
+    showToast('ابتدا وارد حساب کاربری شوید');
+    return;
+  }
+
+  if(!can('view')){
+    showToast('اجازه مشاهده تاریخچه را ندارید');
+    return;
+  }
+
+  document.getElementById('historyModalBg').classList.add('show');
+  loadHistory();
+}
+
+function closeHistory(){
+  document.getElementById('historyModalBg').classList.remove('show');
+}
+
+function historyBackdrop(event){
+  if(event.target.id==='historyModalBg'){
+    closeHistory();
+  }
+}
+
+async function loadHistory(){
+  if(!getToken())return;
+
+  const body=document.getElementById('historyTableBody');
+  const status=document.getElementById('historyStatus');
+  const button=document.getElementById('historyRefreshButton');
+
+  body.innerHTML=`
+    <tr>
+      <td colspan="4" style="padding:25px">
+        در حال دریافت تاریخچه...
+      </td>
+    </tr>
+  `;
+
+  status.textContent='در حال دریافت اطلاعات از سرور...';
+  button.disabled=true;
+  button.textContent='در حال دریافت...';
+
+  try{
+    const result=await apiRequest({
+      action:'history',
+      token:getToken()
+    });
+
+    const history=Array.isArray(result.history)?result.history:[];
+
+    body.innerHTML='';
+
+    if(!history.length){
+      body.innerHTML=`
+        <tr>
+          <td colspan="4" style="padding:30px;color:var(--muted-color)">
+            هنوز سابقه مصرفی ثبت نشده است.
+          </td>
+        </tr>
+      `;
+
+      status.textContent='تعداد سوابق: ۰';
+      return;
+    }
+
+    history.forEach(record=>{
+      const row=document.createElement('tr');
+
+      let formattedDate='نامشخص';
+
+      if(record.date){
+        const date=new Date(record.date);
+
+        if(!Number.isNaN(date.getTime())){
+          formattedDate=date.toLocaleString('fa-IR',{
+            year:'numeric',
+            month:'2-digit',
+            day:'2-digit',
+            hour:'2-digit',
+            minute:'2-digit',
+            second:'2-digit'
+          });
+        }
+      }
+
+      const userName=record.fullName||record.username||'نامشخص';
+
+      const amount=Number(record.amount);
+
+      const formattedAmount=Number.isFinite(amount)
+        ?amount.toLocaleString('fa-IR')
+        :'نامشخص';
+
+      row.innerHTML=`
+        <td style="padding:12px;border:1px solid var(--border-color)">
+          ${escapeHTML(formattedDate)}
+        </td>
+
+        <td style="padding:12px;border:1px solid var(--border-color)">
+          ${escapeHTML(userName)}
+        </td>
+
+        <td style="padding:12px;border:1px solid var(--border-color)">
+          ${escapeHTML(record.itemName||'نامشخص')}
+        </td>
+
+        <td style="padding:12px;border:1px solid var(--border-color);color:#d45b5b;font-weight:bold">
+          ${escapeHTML(formattedAmount)}
+          ${escapeHTML(record.unit||'')}
+        </td>
+      `;
+
+      body.appendChild(row);
+    });
+
+    status.textContent=
+      'تعداد سوابق ثبت‌شده: '+history.length.toLocaleString('fa-IR');
+
+  }catch(error){
+    body.innerHTML=`
+      <tr>
+        <td colspan="4" style="padding:25px;color:#d45b5b">
+          ${escapeHTML(error.message||'دریافت تاریخچه ناموفق بود')}
+        </td>
+      </tr>
+    `;
+
+    status.textContent='دریافت تاریخچه با خطا مواجه شد';
+
+  }finally{
+    button.disabled=false;
+    button.textContent='به‌روزرسانی';
   }
 }
 
