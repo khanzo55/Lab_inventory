@@ -498,6 +498,299 @@ body.authenticated #authScreen{display:none}
 .card .quick-actions button:hover{
   background:#c9e4fa !important;
 }
+  /* ===== پوسته‌های رنگی آزمایشگاه ===== */
+
+body{
+  --page-bg:#f4f7fb;
+  --surface:#ffffff;
+  --header-bg:#dceeff;
+  --card-bg:#dceeff;
+  --card-hover:#c9e4fa;
+  --primary:#438fc9;
+  --primary-dark:#24577f;
+  --border-color:#9BC8EB;
+  --text-color:#263445;
+  --muted-color:#7c8b99;
+  --soft-bg:#edf6ff;
+  --button-text:#245f91;
+  background:var(--page-bg);
+  color:var(--text-color);
+}
+
+body[data-theme="green"]{
+  --page-bg:#f2f8f3;
+  --surface:#ffffff;
+  --header-bg:#dcefe1;
+  --card-bg:#e1f1e5;
+  --card-hover:#cce8d3;
+  --primary:#459b65;
+  --primary-dark:#286442;
+  --border-color:#a6d3b2;
+  --text-color:#294638;
+  --muted-color:#789382;
+  --soft-bg:#edf7ef;
+  --button-text:#286442;
+}
+
+body[data-theme="purple"]{
+  --page-bg:#f7f5fb;
+  --surface:#ffffff;
+  --header-bg:#e9e0f7;
+  --card-bg:#ebe3f8;
+  --card-hover:#dbcef1;
+  --primary:#8966c1;
+  --primary-dark:#60418f;
+  --border-color:#c3afe6;
+  --text-color:#44365c;
+  --muted-color:#8c80a0;
+  --soft-bg:#f1ebfa;
+  --button-text:#60418f;
+}
+
+body[data-theme="dark"]{
+  --page-bg:#171d26;
+  --surface:#242d39;
+  --header-bg:#26384b;
+  --card-bg:#29394a;
+  --card-hover:#34495e;
+  --primary:#559bd3;
+  --primary-dark:#a8d4f4;
+  --border-color:#48647e;
+  --text-color:#e5edf5;
+  --muted-color:#a3b2c1;
+  --soft-bg:#303e4d;
+  --button-text:#d9ecfb;
+}
+
+body[data-theme="gray"]{
+  --page-bg:#f1f2f3;
+  --surface:#ffffff;
+  --header-bg:#dedfe1;
+  --card-bg:#e6e7e9;
+  --card-hover:#d5d7da;
+  --primary:#737b85;
+  --primary-dark:#454d57;
+  --border-color:#b9bec5;
+  --text-color:#333b45;
+  --muted-color:#858d97;
+  --soft-bg:#f0f1f2;
+  --button-text:#454d57;
+}
+
+body[data-theme="pink"]{
+  --page-bg:#fcf4f7;
+  --surface:#ffffff;
+  --header-bg:#f8e0e9;
+  --card-bg:#f9e6ed;
+  --card-hover:#f2d2df;
+  --primary:#d77d9e;
+  --primary-dark:#9d4c6b;
+  --border-color:#e8b4c8;
+  --text-color:#563b48;
+  --muted-color:#a18591;
+  --soft-bg:#fff0f5;
+  --button-text:#9d4c6b;
+}
+
+body[data-theme="orange"]{
+  --page-bg:#fbf6ef;
+  --surface:#ffffff;
+  --header-bg:#f8e5ce;
+  --card-bg:#f9ead8;
+  --card-hover:#f1d8b9;
+  --primary:#d99142;
+  --primary-dark:#985c20;
+  --border-color:#e5c398;
+  --text-color:#554332;
+  --muted-color:#9b8974;
+  --soft-bg:#fff4e6;
+  --button-text:#985c20;
+}
+
+/* هماهنگ‌سازی اجزای سایت با پوسته */
+
+body,
+.container{
+  background-color:var(--page-bg);
+  color:var(--text-color);
+}
+
+header{
+  background:var(--header-bg);
+}
+
+header h1,
+#authScreen h2,
+.side-panel-header strong,
+.side-panel-title,
+.admin-section h3,
+.admin-user-title strong{
+  color:var(--primary-dark);
+}
+
+.card{
+  background:var(--card-bg) !important;
+  border-color:var(--border-color);
+  color:var(--text-color);
+}
+
+.card:hover{
+  background:var(--card-hover) !important;
+  border-color:var(--primary);
+}
+
+.card h3{
+  color:var(--text-color);
+}
+
+.card .stock{
+  color:var(--primary-dark);
+}
+
+.card .quick-actions button{
+  background:var(--card-bg) !important;
+  border-color:var(--border-color) !important;
+  color:var(--button-text) !important;
+}
+
+.card .quick-actions button:hover{
+  background:var(--card-hover) !important;
+}
+
+.search,
+.field input,
+.field select,
+.modal,
+.admin-user,
+.side-panel,
+.purchase-notice,
+#authScreen{
+  background:var(--surface);
+  color:var(--text-color);
+}
+
+.search,
+.field input,
+.field select{
+  border-color:var(--border-color);
+}
+
+.search:focus,
+input:focus,
+select:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 15%,transparent);
+}
+
+.add-button,
+.save,
+.purchase-save,
+.purchase-done-button,
+#authScreen button:not(.secondary){
+  background:var(--primary);
+}
+
+.add-button:hover,
+.save:hover,
+.purchase-save:hover,
+#authScreen button:not(.secondary):hover{
+  filter:brightness(.95);
+}
+
+.menu-button{
+  background:var(--soft-bg);
+}
+
+.menu-button span{
+  background:var(--primary-dark);
+}
+
+.side-panel-header{
+  background:var(--header-bg);
+  border-color:var(--border-color);
+}
+
+.side-panel-item{
+  color:var(--text-color);
+}
+
+.side-panel-item:hover{
+  background:var(--soft-bg);
+  color:var(--primary-dark);
+}
+
+.side-panel-footer{
+  background:var(--surface);
+  border-color:var(--border-color);
+}
+
+.admin-section{
+  background:var(--soft-bg);
+  border-color:var(--border-color);
+}
+
+.admin-user{
+  border-color:var(--border-color);
+}
+
+.admin-controls label,
+.admin-global-lock{
+  background:var(--soft-bg);
+  color:var(--text-color);
+}
+
+.theme-select{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border-color);
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--text-color);
+  font-family:Tahoma,Arial,sans-serif;
+  font-size:13px;
+  outline:none;
+  cursor:pointer;
+}
+
+body[data-theme="dark"] .card.purchase-done{
+  background:#263e32 !important;
+  border-color:#4d8060;
+}
+
+body[data-theme="dark"] .card.selected{
+  background:#492d35 !important;
+  border-color:#bd626d;
+}
+
+body[data-theme="dark"] .purchase-receive-panel{
+  background:#263e32;
+  border-color:#4d8060;
+}
+
+body[data-theme="dark"] .purchase-receive-title{
+  color:#a5dbb4;
+}
+
+body[data-theme="dark"] .purchase-receive-note{
+  color:#b5cbbb;
+}
+
+body[data-theme="dark"] .admin-status,
+body[data-theme="dark"] .field label{
+  color:var(--muted-color);
+}
+
+body[data-theme="dark"] .close,
+body[data-theme="dark"] .cancel,
+body[data-theme="dark"] .purchase-ok,
+body[data-theme="dark"] .purchase-not-received-button{
+  background:#394655;
+  color:#e5edf5;
+}
+
+body[data-theme="dark"] .purchase-notice-body{
+  color:#263445;
+}
 </style>
 </head>
 
@@ -576,6 +869,17 @@ body.authenticated #authScreen{display:none}
 
   <div class="side-panel-content">
     <div class="side-panel-title">مدیریت انبار</div>
+    <div class="side-panel-title">ظاهر برنامه</div>
+
+<select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)">
+  <option value="blue">آبی</option>
+  <option value="green">سبز</option>
+  <option value="purple">بنفش</option>
+  <option value="dark">تیره</option>
+  <option value="gray">خاکستری</option>
+  <option value="pink">صورتی</option>
+  <option value="orange">نارنجی</option>
+</select>
 
     <button class="side-panel-item" onclick="closeSidePanel(); setStockStep()">
       تنظیم مقدار افزایش و کاهش موجودی
@@ -749,6 +1053,54 @@ let purchaseNoticeQueue=[],queuedPurchaseIds=new Set(),dismissedPurchaseIds=new 
 let currentUser=null;
 let currentPermissions={notifications:true,view:true,add:true,edit:true,stock:true,delete:true};
 let systemSettings={globalLock:false};
+  /* مدیریت پوسته‌های کاربری */
+
+const USER_THEMES=['blue','green','purple','dark','gray','pink','orange'];
+let currentTheme='blue';
+
+function applyTheme(theme){
+  theme=String(theme||'blue');
+
+  if(!USER_THEMES.includes(theme)){
+    theme='blue';
+  }
+
+  currentTheme=theme;
+  document.body.dataset.theme=theme;
+
+  const selector=document.getElementById('themeSelect');
+
+  if(selector){
+    selector.value=theme;
+  }
+}
+
+async function changeTheme(theme){
+  theme=String(theme||'blue');
+
+  if(!USER_THEMES.includes(theme)){
+    showToast('پوسته انتخاب‌شده معتبر نیست');
+    return;
+  }
+
+  const previousTheme=currentTheme;
+
+  applyTheme(theme);
+
+  try{
+    await apiRequest({
+      action:'setTheme',
+      token:getToken(),
+      theme:theme
+    });
+
+    showToast('پوسته با موفقیت ذخیره شد');
+
+  }catch(error){
+    applyTheme(previousTheme);
+    showToast(error.message||'ذخیره پوسته انجام نشد');
+  }
+}
 
 function getToken(){return sessionStorage.getItem(TOKEN_KEY)||''}
 function isAdmin(){return currentUser&&currentUser.role==='admin'}
@@ -858,6 +1210,7 @@ function logout(){
 
   sessionStorage.removeItem(TOKEN_KEY);
   currentUser=null;
+  applyTheme('blue');
   currentPermissions={notifications:true,view:true,add:true,edit:true,stock:true,delete:true};
   items=[];
   selectedIds=[];
@@ -1789,6 +2142,7 @@ async function initialize(){
     currentUser=result.user||null;
     currentPermissions=result.permissions||currentPermissions;
     systemSettings=result.settings||{globalLock:false};
+    applyTheme(result.theme||'blue');
 
     if(!currentUser)throw new Error('اطلاعات کاربر از سرور دریافت نشد');
 
