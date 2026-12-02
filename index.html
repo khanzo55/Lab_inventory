@@ -233,18 +233,16 @@ header h1{font-size:22px;margin:0;color:#24577f}
   overflow-wrap:anywhere;
 }
 
-/* ظروف آزمایشگاهی زیر نوشته سازنده */
+/* نماد فلاسک ساده و تخت بالای عنوان */
 .lab-decoration{
   display:block;
   position:relative;
-  right:auto;
-  bottom:auto;
-  width:145px;
-  height:125px;
-  margin:5px auto 0;
+  width:42px;
+  height:42px;
+  margin:0 auto 10px;
   z-index:1;
   pointer-events:none;
-  opacity:.95;
+  opacity:1;
 }
 
 /* نوشته سازنده دقیقاً زیر دکمه ثبت‌نام */
@@ -433,12 +431,6 @@ body.authenticated #authScreen{display:none}
     margin:35px 14px;
     min-height:470px;
     padding:22px 20px 25px;
-  }
-
-  .lab-decoration{
-    width:120px;
-    height:110px;
-    margin:5px auto 0;
   }
 
   .login-footer{
@@ -891,6 +883,13 @@ body.sidebar-collapsed .stock-step-control .theme-select{position:absolute;inset
 
 <div id="authScreen">
 
+  <svg class="lab-decoration" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M18 5h12M21 5v13L10 37a4 4 0 0 0 3.5 6h21a4 4 0 0 0 3.5-6L27 18V5" fill="none" stroke="var(--primary)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 33h18l5 7H10z" fill="var(--primary)" opacity=".18"/>
+    <circle cx="21" cy="35" r="1.7" fill="var(--primary)"/>
+    <circle cx="28" cy="39" r="1.4" fill="var(--primary)"/>
+  </svg>
+
   <h2 id="authTitle">ورود به آزمایشگاه</h2>
 
   <div id="registerFields" style="display:none">
@@ -908,36 +907,7 @@ body.sidebar-collapsed .stock-step-control .theme-select{position:absolute;inset
 
   <div class="login-footer">Created by Ashkan</div>
 
-  <svg class="lab-decoration" viewBox="0 0 180 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <linearGradient id="glassColor" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#eaf6ff"/>
-        <stop offset="100%" stop-color="#b9ddf6"/>
-      </linearGradient>
-      <linearGradient id="liquidColor" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#83c5ed"/>
-        <stop offset="100%" stop-color="#438fc9"/>
-      </linearGradient>
-    </defs>
 
-    <path d="M37 20 L57 20 L57 62 L79 111 Q84 127 68 132 L27 132 Q11 127 17 111 L37 62 Z" fill="url(#glassColor)" stroke="#438fc9" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M25 94 Q45 86 70 94 L79 113 Q83 126 67 129 L28 129 Q14 126 18 113 Z" fill="url(#liquidColor)" opacity=".85"/>
-    <path d="M37 20 L57 20" stroke="#438fc9" stroke-width="5" stroke-linecap="round"/>
-    <path d="M29 105 Q43 98 64 105" stroke="#ffffff" stroke-width="2" fill="none" opacity=".7"/>
-
-    <path d="M112 23 L135 23 L135 85 Q135 104 123 104 Q111 104 111 85 Z" fill="url(#glassColor)" stroke="#438fc9" stroke-width="3"/>
-    <path d="M112 70 L134 70 L134 87 Q134 101 123 101 Q112 101 112 87 Z" fill="url(#liquidColor)"/>
-    <path d="M110 23 L137 23" stroke="#438fc9" stroke-width="5" stroke-linecap="round"/>
-
-    <circle cx="45" cy="111" r="4" fill="#ffffff" opacity=".8"/>
-    <circle cx="57" cy="119" r="2.5" fill="#ffffff" opacity=".8"/>
-    <circle cx="122" cy="83" r="3" fill="#ffffff" opacity=".8"/>
-
-    <circle cx="91" cy="42" r="4" fill="#83c5ed"/>
-    <circle cx="151" cy="59" r="3" fill="#83c5ed"/>
-    <circle cx="94" cy="121" r="3" fill="#438fc9" opacity=".6"/>
-    <path d="M91 31 Q83 40 91 47 Q99 40 91 31Z" fill="#83c5ed" opacity=".8"/>
-  </svg>
 
 </div>
 
@@ -1668,6 +1638,7 @@ function renderItems(){
   filtered.forEach(item=>{
     const card=document.createElement('div');
     card.className='card'+(selectedIds.includes(item.id)?' selected':'')+(item.purchasePurchased?' purchase-done':'');
+    card.dataset.itemId=String(item.id);
 
     card.onclick=()=>{
       if(deleteMode){
@@ -2042,13 +2013,16 @@ function toggleDeleteMode(){
 function selectForDelete(id){
   if(!can('delete'))return;
 
-  if(selectedIds.includes(id)){
-    selectedIds=selectedIds.filter(value=>value!==id);
+  const index=selectedIds.indexOf(id);
+  const selected=index!==-1;
+  if(selected){
+    selectedIds.splice(index,1);
   }else{
     selectedIds.push(id);
   }
 
-  renderItems();
+  const card=document.querySelector('.card[data-item-id="'+CSS.escape(String(id))+'"]');
+  if(card)card.classList.toggle('selected',!selected);
   updateSelectedCount();
 }
 
@@ -2069,11 +2043,19 @@ async function deleteSelected(){
   if(!selectedIds.length)return showToast('ماده‌ای انتخاب نشده است');
   if(!confirm('مواد انتخاب‌شده حذف شوند؟'))return;
 
-  const success=await sendToServer({action:'delete',ids:selectedIds});
-  if(!success)return;
-
-  cancelDelete();
-  showToast('مواد انتخاب‌شده حذف شدند');
+  const ids=[...selectedIds];
+  const deleteButton=document.querySelector('#deleteBar .delete-confirm');
+  const oldButtonText=deleteButton?deleteButton.textContent:'';
+  if(deleteButton){deleteButton.disabled=true;deleteButton.textContent='در حال حذف...';}
+  try{
+    const success=await sendToServer({action:'delete',ids});
+    if(!success)return;
+    items=items.filter(item=>!ids.includes(item.id));
+    cancelDelete();
+    showToast('مواد انتخاب‌شده حذف شدند');
+  }finally{
+    if(deleteButton){deleteButton.disabled=false;deleteButton.textContent=oldButtonText;}
+  }
 }
 
 /* قفل تغییرات */
