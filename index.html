@@ -795,36 +795,43 @@ body[data-theme="dark"] .purchase-notice-body{
   color:#263445;
 }
 
-/* اصلاحات منوی کناری و فونت */
+/* اصلاحات نهایی منوی کناری */
 html,body,button,input,select,textarea{font-family:'Vazirmatn',Tahoma,Arial,sans-serif!important}
-body:not(.authenticated) .side-panel,
-body:not(.authenticated) .side-panel-overlay{display:none!important}
+body:not(.authenticated) .side-panel,body:not(.authenticated) .side-panel-overlay{display:none!important}
 .side-panel-header{gap:8px}
-.side-panel-collapse{display:none;border:0;background:#e1effb;color:#397caf;width:38px;height:38px;border-radius:11px;font-size:25px;line-height:1;cursor:pointer;flex-shrink:0}
-.side-panel-item{gap:12px}
-.side-panel-item .menu-icon{display:inline-flex;align-items:center;justify-content:center;width:25px;min-width:25px;height:25px;color:#397caf}
-.side-panel-item .menu-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side-panel-collapse{display:none;border:0;background:#e8f3fc;color:#2878b5;width:40px;height:40px;border-radius:13px;font-size:25px;line-height:1;cursor:pointer;flex-shrink:0;box-shadow:0 2px 7px #286b9e18}
+.side-panel-item{gap:13px}
+.side-panel-item .menu-icon{display:inline-flex;align-items:center;justify-content:center;width:28px;min-width:28px;height:28px;color:#397caf;background:#edf6fd;border-radius:9px;transition:all .2s}
+.side-panel-item .menu-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.side-panel-item:hover .menu-icon{color:#fff;background:#438fc9;transform:scale(1.06)}
 .side-panel-item .menu-label{min-width:0}
+.theme-control{display:flex;align-items:center;gap:11px;margin:7px 4px 12px;padding:8px 10px;border:1px solid #e4edf5;border-radius:12px;background:#f8fbfe;position:relative}
+.theme-icon{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;flex:0 0 28px;color:#397caf;background:#e8f3fc;border-radius:9px}
+.theme-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-label{font-size:12px;color:#43586d;white-space:nowrap}
+.theme-control .theme-select{flex:1;min-width:0;margin:0;padding:7px 8px;border:1px solid #dce8f2;border-radius:8px;background:#fff;color:#43586d;font-family:inherit;font-size:12px}
 @media(min-width:761px){
-  .side-panel{left:auto;right:0;width:258px;max-width:none;transform:none;transition:width .25s ease;box-shadow:-5px 0 25px rgba(30,70,110,.08)}
-  .side-panel.show{transform:none}
+  .side-panel{left:0!important;right:auto!important;width:258px;max-width:none;transform:none!important;transition:width .25s ease;box-shadow:5px 0 25px rgba(30,70,110,.08)}
+  .side-panel.show{transform:none!important}
   .side-panel-overlay{display:none!important}
   .side-panel-close{display:none}
   .side-panel-collapse{display:block}
-  body.authenticated header,body.authenticated main.container{margin-right:258px;transition:margin-right .25s ease}
+  /* سایدبار روی محتوا قرار می‌گیرد و دیگر صفحه را جابه‌جا نمی‌کند */
+  body.authenticated header,body.authenticated main.container{margin-left:0!important;margin-right:0!important;width:auto!important}
+  body.authenticated .container{max-width:1050px;margin-left:auto!important;margin-right:auto!important}
   body.sidebar-collapsed .side-panel{width:76px}
-  body.sidebar-collapsed header,body.sidebar-collapsed main.container{margin-right:76px}
   body.sidebar-collapsed .side-panel-header{justify-content:center;padding:15px 8px}
-  body.sidebar-collapsed .side-panel-header strong,body.sidebar-collapsed .side-panel-title,body.sidebar-collapsed .side-panel-item .menu-label{display:none}
+  body.sidebar-collapsed .side-panel-header strong,body.sidebar-collapsed .side-panel-title,body.sidebar-collapsed .side-panel-item .menu-label,body.sidebar-collapsed .theme-label{display:none}
   body.sidebar-collapsed .side-panel-content{padding:12px 8px}
-  body.sidebar-collapsed .side-panel-item{justify-content:center;padding:11px 5px}
-  body.sidebar-collapsed .side-panel-item .menu-icon{width:30px;height:30px}
-  body.sidebar-collapsed .theme-select{font-size:0;padding:8px 3px;height:39px}
+  body.sidebar-collapsed .side-panel-item{justify-content:center;padding:10px 5px}
+  body.sidebar-collapsed .side-panel-item .menu-icon{width:36px;height:36px;min-width:36px;border-radius:12px}
+  body.sidebar-collapsed .theme-control{margin:8px 0 12px;padding:5px;justify-content:center;border:0;background:transparent}
+  body.sidebar-collapsed .theme-icon{width:36px;height:36px;flex-basis:36px;border-radius:12px}
+  body.sidebar-collapsed .theme-control .theme-select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
   body.sidebar-collapsed .side-panel-collapse{transform:rotate(180deg)}
-  body.sidebar-collapsed .side-panel-item[title]{position:relative}
 }
 @media(max-width:760px){
-  .side-panel{left:auto;right:0;width:310px;max-width:88%;transform:translateX(105%);transition:transform .3s ease}
+  .side-panel{left:auto!important;right:0!important;width:310px;max-width:88%;transform:translateX(105%);transition:transform .3s ease}
   .side-panel.show{transform:translateX(0)}
   .side-panel-collapse{display:none}
   .side-panel-close{display:block}
@@ -908,18 +915,18 @@ body:not(.authenticated) .side-panel-overlay{display:none!important}
   </div>
 
   <div class="side-panel-content">
-    <div class="side-panel-title">مدیریت انبار</div>
-
 <button class="side-panel-item" onclick="closeSidePanel(); setStockStep()">
-  <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><path d="M4 4h16v16H4z"/></svg></span><span class="menu-label">تنظیم مقدار</span>
+  <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 7v10M7 12h10"/></svg></span><span class="menu-label">تنظیم مقدار</span>
 </button>
 
+<div class="side-panel-title">مدیریت انبار</div>
 <button class="side-panel-item" onclick="closeSidePanel(); openHistory()">
   <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span><span class="menu-label">تاریخچه مصرف مواد</span>
 </button>
 
-<div class="side-panel-title">ظاهر برنامه</div>
-
+<div class="theme-control" title="تغییر پوسته">
+  <span class="theme-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3c0-4.7-4-8.5-9-8.5Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.8" r="1"/><circle cx="15" cy="7.2" r="1"/></svg></span>
+  <span class="theme-label">پوسته برنامه</span>
 <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)">
   <option value="blue">آبی</option>
   <option value="green">سبز</option>
@@ -929,6 +936,7 @@ body:not(.authenticated) .side-panel-overlay{display:none!important}
   <option value="pink">صورتی</option>
   <option value="orange">نارنجی</option>
 </select>
+</div>
 
 <button class="side-panel-item" onclick="closeSidePanel(); toggleDeleteMode()">
   <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></span><span class="menu-label">انتخاب برای حذف</span>
