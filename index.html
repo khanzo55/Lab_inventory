@@ -795,6 +795,15 @@ body[data-theme="dark"] .purchase-notice-body{
   color:#263445;
 }
 
+/* انتخاب پوسته در صفحه ورود */
+.auth-theme-row{display:flex;align-items:center;gap:9px;margin:0 0 18px;padding:9px 11px;border:1px solid var(--border-color);border-radius:12px;background:var(--soft-bg);color:var(--text-color)}
+.auth-theme-row label{font-size:12px;white-space:nowrap;color:var(--muted-color)}
+.auth-theme-icon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:var(--card-bg);color:var(--primary-dark);font-size:19px}
+.auth-theme-row .theme-select{flex:1;min-width:0;width:auto;padding:7px 9px;border-color:var(--border-color);background:var(--surface);color:var(--text-color)}
+#authScreen input{background:var(--surface);color:var(--text-color);border-color:var(--border-color)}
+#authScreen .secondary{background:var(--soft-bg)!important;color:var(--primary-dark)!important}
+#authMessage{color:var(--muted-color)}
+
 /* اصلاحات نهایی منوی کناری */
 html,body,button,input,select,textarea{font-family:'Vazirmatn',Tahoma,Arial,sans-serif!important}
 body:not(.authenticated) .side-panel,body:not(.authenticated) .side-panel-overlay{display:none!important}
@@ -816,9 +825,8 @@ body:not(.authenticated) .side-panel,body:not(.authenticated) .side-panel-overla
   .side-panel-overlay{display:none!important}
   .side-panel-close{display:none}
   .side-panel-collapse{display:block}
-  /* سایدبار روی محتوا قرار می‌گیرد و دیگر صفحه را جابه‌جا نمی‌کند */
-  body.authenticated header,body.authenticated main.container{margin-left:0!important;margin-right:0!important;width:auto!important}
-  body.authenticated .container{max-width:1050px;margin-left:auto!important;margin-right:auto!important}
+  /* منو شناور است؛ هیچ فضایی از صفحه نمی‌گیرد و چیدمان اصلی ثابت می‌ماند */
+  body.authenticated .side-panel{position:fixed!important;top:0!important;bottom:0!important}
   body.sidebar-collapsed .side-panel{width:76px}
   body.sidebar-collapsed .side-panel-header{justify-content:center;padding:15px 8px}
   body.sidebar-collapsed .side-panel-header strong,body.sidebar-collapsed .side-panel-title,body.sidebar-collapsed .side-panel-item .menu-label,body.sidebar-collapsed .theme-label{display:none}
@@ -837,12 +845,33 @@ body:not(.authenticated) .side-panel,body:not(.authenticated) .side-panel-overla
   .side-panel-close{display:block}
 }
 
+
+/* تثبیت جای اجزای اصلی: سایدبار شناور است و در محاسبه چیدمان صفحه شرکت نمی‌کند */
+@media(min-width:761px){
+  body.authenticated .side-panel{left:0!important;right:auto!important;transform:none!important}
+  body.authenticated header,body.authenticated main.container{position:relative;inset:auto}
+  body.authenticated main.container{max-width:1050px;margin-left:auto;margin-right:auto}
+}
 </style>
 </head>
 
 <body>
 
 <div id="authScreen">
+
+  <div class="auth-theme-row">
+    <span class="auth-theme-icon" aria-hidden="true">◐</span>
+    <label for="authThemeSelect">پوسته برنامه</label>
+    <select id="authThemeSelect" class="theme-select" onchange="changeTheme(this.value)" aria-label="انتخاب پوسته">
+      <option value="blue">آبی</option>
+      <option value="green">سبز</option>
+      <option value="purple">بنفش</option>
+      <option value="dark">تیره</option>
+      <option value="gray">خاکستری</option>
+      <option value="pink">صورتی</option>
+      <option value="orange">نارنجی</option>
+    </select>
+  </div>
 
   <h2 id="authTitle">ورود به آزمایشگاه</h2>
 
@@ -973,7 +1002,7 @@ body:not(.authenticated) .side-panel,body:not(.authenticated) .side-panel-overla
 </div>
 
 <main class="container">
-  <input class="search" id="search" placeholder="جست‌وجوی نام ماده..." oninput="renderItems()">
+  <input class="search" id="search" placeholder="جست‌وجوی نام ماده..." oninput="scheduleRenderItems()">
   <div class="status" id="status">در حال اتصال به انبار...</div>
   <section class="grid" id="grid"></section>
   <div class="footer">لطفاً پس از استفاده، مواد را در جای خود قرار دهید.<br>با تشکر</div>
@@ -1143,51 +1172,43 @@ let systemSettings={globalLock:false};
   /* مدیریت پوسته‌های کاربری */
 
 const USER_THEMES=['blue','green','purple','dark','gray','pink','orange'];
-let currentTheme='blue';
+let currentTheme=localStorage.getItem('lab_theme')||'blue';
 
 function applyTheme(theme){
   theme=String(theme||'blue');
-
-  if(!USER_THEMES.includes(theme)){
-    theme='blue';
-  }
-
+  if(!USER_THEMES.includes(theme))theme='blue';
   currentTheme=theme;
   document.body.dataset.theme=theme;
-
-  const selector=document.getElementById('themeSelect');
-
-  if(selector){
-    selector.value=theme;
-  }
+  try{localStorage.setItem('lab_theme',theme)}catch(e){}
+  ['themeSelect','authThemeSelect'].forEach(id=>{
+    const selector=document.getElementById(id);
+    if(selector)selector.value=theme;
+  });
 }
 
 async function changeTheme(theme){
   theme=String(theme||'blue');
+  if(!USER_THEMES.includes(theme))return;
+  const previousTheme=currentTheme;
+  applyTheme(theme);
 
-  if(!USER_THEMES.includes(theme)){
-    showToast('پوسته انتخاب‌شده معتبر نیست');
+  // در صفحه ورود، پوسته فقط روی همین مرورگر ذخیره می‌شود؛ پس از ورود،
+  // در صورت وجود نشست معتبر، ترجیح کاربر روی سرور نیز ذخیره خواهد شد.
+  if(!getToken()||!document.body.classList.contains('authenticated')){
     return;
   }
 
-  const previousTheme=currentTheme;
-
-  applyTheme(theme);
-
   try{
-    await apiRequest({
-      action:'setTheme',
-      token:getToken(),
-      theme:theme
-    });
-
+    await apiRequest({action:'setTheme',token:getToken(),theme:theme});
     showToast('پوسته با موفقیت ذخیره شد');
-
   }catch(error){
     applyTheme(previousTheme);
     showToast(error.message||'ذخیره پوسته انجام نشد');
   }
 }
+
+// اعمال پوسته ذخیره‌شده پیش از نمایش صفحه ورود
+applyTheme(currentTheme);
 
 function getToken(){return sessionStorage.getItem(TOKEN_KEY)||''}
 function isAdmin(){return currentUser&&currentUser.role==='admin'}
@@ -1297,7 +1318,7 @@ function logout(){
 
   sessionStorage.removeItem(TOKEN_KEY);
   currentUser=null;
-  applyTheme('blue');
+  applyTheme(currentTheme);
   currentPermissions={notifications:true,view:true,add:true,edit:true,stock:true,delete:true};
   items=[];
   selectedIds=[];
@@ -1514,6 +1535,12 @@ function escapeHTML(value){
 }
 
 /* نمایش مواد */
+let renderSearchTimer=null;
+function scheduleRenderItems(){
+  clearTimeout(renderSearchTimer);
+  renderSearchTimer=setTimeout(renderItems,90);
+}
+
 function renderItems(){
   const grid=document.getElementById('grid');
   const search=document.getElementById('search').value.trim().toLowerCase();
@@ -2210,24 +2237,31 @@ async function initialize(){
   }
 }
 
-/* به‌روزرسانی خودکار */
-setInterval(async()=>{
-  if(!getToken()||loading||document.hidden||!document.body.classList.contains('authenticated'))return;
-
+/* به‌روزرسانی دستی و کنترل‌شده؛ جلوگیری از درخواست‌های هم‌زمان */
+async function refreshData(){
+  if(!getToken()||loading||!document.body.classList.contains('authenticated'))return;
+  if(!can('view'))return;
   loading=true;
-
   try{
-    if(!can('view'))return;
     await loadFromServer();
   }catch(error){
-    console.log('خطا در به‌روزرسانی خودکار:',error);
+    console.log('خطا در دریافت اطلاعات:',error);
+    showToast(error.message||'به‌روزرسانی ناموفق بود');
   }finally{
     loading=false;
   }
-},15000);
+}
+
+/* به‌روزرسانی خودکار هر ۳۰ ثانیه؛ در تب مخفی هیچ درخواستی ارسال نمی‌شود */
+setInterval(()=>{
+  if(document.hidden||Date.now()-lastServerUpdate<29000)return;
+  refreshData();
+},30000);
 
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden&&getToken())refreshData();
+  if(!document.hidden&&getToken()&&Date.now()-lastServerUpdate>20000){
+    refreshData();
+  }
 });
 
 initialize();
