@@ -2065,7 +2065,7 @@ async function loadHistory(){
           ${escapeHTML(record.itemName||'نامشخص')}
         </td>
 
-        <td style="padding:12px;border:1px solid var(--border-color);color:#d45b5b;font-weight:bold">
+        <td style="padding:12px;border:1px solid var(--border-color);color:${record.type === 'decrease' ? '#d45b5b' : '#16a34a'};font-weight:bold">
           ${escapeHTML(formattedAmount)}
           ${escapeHTML(record.unit||'')}
         </td>
