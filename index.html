@@ -877,6 +877,13 @@ body.sidebar-collapsed .theme-control .theme-select{position:absolute;inset:0;wi
   body.sidebar-collapsed .side-panel-collapse{transform:rotate(180deg)}
   body.sidebar-collapsed .side-panel-item{min-height:44px}
 }
+
+/* انتخاب مقدار با همان ظاهر و رفتار منوی انتخاب پوسته */
+.stock-step-control{margin-top:7px}
+.stock-step-control .theme-select{appearance:auto}
+body.sidebar-collapsed .stock-step-control .theme-select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.stock-step-control .theme-select:focus{outline:2px solid var(--primary);outline-offset:2px}
+
 </style>
 </head>
 
@@ -955,9 +962,20 @@ body.sidebar-collapsed .theme-control .theme-select{position:absolute;inset:0;wi
   </div>
 
   <div class="side-panel-content">
-<button class="side-panel-item" onclick="closeSidePanel(); setStockStep()">
-  <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 7v10M7 12h10"/></svg></span><span class="menu-label">تنظیم مقدار</span>
-</button>
+<div class="theme-control stock-step-control" title="تنظیم مقدار افزایش و کاهش موجودی">
+  <span class="theme-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 7v10M7 12h10"/></svg></span>
+  <span class="theme-label">تنظیم مقدار</span>
+  <select id="stockStepSelect" class="theme-select" aria-label="انتخاب مقدار افزایش و کاهش" onchange="setStockStep(this.value)">
+    <option value="0.01">۰٫۰۱</option>
+    <option value="0.1">۰٫۱</option>
+    <option value="0.5">۰٫۵</option>
+    <option value="1">۱</option>
+    <option value="5">۵</option>
+    <option value="10">۱۰</option>
+    <option value="50">۵۰</option>
+    <option value="100">۱۰۰</option>
+  </select>
+</div>
 
 <div class="side-panel-title">مدیریت انبار</div>
 <button class="side-panel-item" onclick="closeSidePanel(); openHistory()">
@@ -1115,19 +1133,20 @@ body.sidebar-collapsed .theme-control .theme-select{position:absolute;inset:0;wi
     </div>
 
     <div style="overflow-x:auto;margin-top:15px">
-      <table style="width:100%;border-collapse:collapse;min-width:560px;font-size:12px;text-align:center">
+      <table style="width:100%;border-collapse:collapse;min-width:650px;font-size:12px;text-align:center">
         <thead>
           <tr style="background:var(--soft-bg);color:var(--primary-dark)">
             <th style="padding:12px;border:1px solid var(--border-color)">تاریخ و ساعت</th>
             <th style="padding:12px;border:1px solid var(--border-color)">نام کاربر</th>
             <th style="padding:12px;border:1px solid var(--border-color)">نام ماده</th>
-            <th style="padding:12px;border:1px solid var(--border-color)">مقدار مصرف</th>
+            <th style="padding:12px;border:1px solid var(--border-color)">نوع تغییر</th>
+            <th style="padding:12px;border:1px solid var(--border-color)">مقدار</th>
           </tr>
         </thead>
 
         <tbody id="historyTableBody">
           <tr>
-            <td colspan="4" style="padding:25px">در حال دریافت اطلاعات...</td>
+            <td colspan="5" style="padding:25px">در حال دریافت اطلاعات...</td>
           </tr>
         </tbody>
       </table>
@@ -1195,22 +1214,36 @@ function formatHistoryDate(value){
   if(Number.isNaN(date.getTime()))return String(value);
   return date.toLocaleString('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 }
+function historyDirection(row,rawAmount){
+  const action=['action','type','operation','changeType','actionType','description','details'].map(key=>row&&row[key]!==undefined?String(row[key]):'').join(' ').toLowerCase();
+  if(/افزایش|اضافه|واریز|دریافت|increase|increment|add|stock_in|stockin|plus/.test(action))return 'increase';
+  if(/کاهش|کم|مصرف|برداشت|خروج|decrease|decrement|remove|subtract|consume|stock_out|stockout|minus/.test(action))return 'decrease';
+  const numeric=Number(String(rawAmount).replace(/,/g,'').trim());
+  if(Number.isFinite(numeric)&&numeric<0)return 'decrease';
+  if(Number.isFinite(numeric)&&numeric>0)return 'increase';
+  return 'neutral';
+}
 function renderHistoryRows(rows){
   const body=document.getElementById('historyTableBody');
   if(!body)return;
   if(!Array.isArray(rows)||rows.length===0){
-    body.innerHTML='<tr><td colspan="4" style="padding:25px;color:var(--muted-color)">هنوز سابقه‌ای ثبت نشده است.</td></tr>';
+    body.innerHTML='<tr><td colspan="5" style="padding:25px;color:var(--muted-color)">هنوز سابقه‌ای ثبت نشده است.</td></tr>';
     return;
   }
   body.innerHTML=rows.map(row=>{
     const date=formatHistoryDate(historyValue(row,['timestamp','date','createdAt','time']));
     const user=historyValue(row,['fullName','username','userName','user','name']);
     const item=historyValue(row,['itemName','materialName','nameOfItem','material','item']);
-    let amount=historyValue(row,['amount','changeAmount','consumptionAmount','quantity','description']);
+    const rawAmount=historyValue(row,['amount','changeAmount','consumptionAmount','quantity'],'');
+    let amount=rawAmount===''?'—':rawAmount;
     const unit=historyValue(row,['unit'],'');
     if(amount!=='—'&&unit)amount=String(amount)+' '+String(unit);
+    const direction=historyDirection(row,rawAmount);
+    const directionLabel=direction==='increase'?'افزایش موجودی':direction==='decrease'?'کاهش موجودی':'تغییر موجودی';
+    const color=direction==='increase'?'#159447':direction==='decrease'?'#d64545':'var(--text-color)';
+    const bg=direction==='increase'?'rgba(21,148,71,.10)':direction==='decrease'?'rgba(214,69,69,.10)':'var(--soft-bg)';
     const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    return `<tr><td style="padding:10px;border:1px solid var(--border-color)">${esc(date)}</td><td style="padding:10px;border:1px solid var(--border-color)">${esc(user)}</td><td style="padding:10px;border:1px solid var(--border-color)">${esc(item)}</td><td style="padding:10px;border:1px solid var(--border-color)">${esc(amount)}</td></tr>`;
+    return `<tr><td style="padding:10px;border:1px solid var(--border-color)">${esc(date)}</td><td style="padding:10px;border:1px solid var(--border-color)">${esc(user)}</td><td style="padding:10px;border:1px solid var(--border-color)">${esc(item)}</td><td style="padding:10px;border:1px solid var(--border-color)"><span style="display:inline-block;padding:5px 9px;border-radius:20px;color:${color};background:${bg};font-weight:700">${directionLabel}</span></td><td style="padding:10px;border:1px solid var(--border-color);color:${color};font-weight:700">${esc(amount)}</td></tr>`;
   }).join('');
 }
 async function loadHistory(){
@@ -1231,7 +1264,7 @@ async function loadHistory(){
   }catch(error){
     if(status)status.textContent='دریافت تاریخچه ناموفق بود: '+(error&&error.message?error.message:'خطای نامشخص');
     const body=document.getElementById('historyTableBody');
-    if(body)body.innerHTML='<tr><td colspan="4" style="padding:25px;color:#c44">خطا در دریافت اطلاعات. اتصال و پاسخ بخش تاریخچه در سرور را بررسی کنید.</td></tr>';
+    if(body)body.innerHTML='<tr><td colspan="5" style="padding:25px;color:#c44">خطا در دریافت اطلاعات. اتصال و پاسخ بخش تاریخچه در سرور را بررسی کنید.</td></tr>';
   }finally{
     historyLoading=false;
     if(button){button.disabled=false;button.textContent='به‌روزرسانی'}
@@ -1244,6 +1277,8 @@ const TOKEN_KEY='lab_session_token';
 
 let authMode='login',items=[],selectedIds=[],deleteMode=false;
 let stockStep=Number(localStorage.getItem('lab_stock_step'))||1;
+const stockStepSelector=document.getElementById('stockStepSelect');
+if(stockStepSelector){if(![0.01,0.1,0.5,1,5,10,50,100].includes(stockStep))stockStep=1;stockStepSelector.value=String(stockStep); }
 let locked=false,localLocked=false,globalLocked=false;
 let editingId=null,originalStock=0,loading=false,lastServerUpdate=0;
 let purchaseModalItemId=null,activePurchaseNoticeId=null;
@@ -1308,18 +1343,14 @@ function updateLockState(){
   }
 }
 
-function getDismissedStorageKey(){return 'lab_purchase_dismissed_'+getToken()}
-
+// هشدارهای ردشده فقط تا زمان بازبودن همین صفحه در حافظه می‌مانند.
+// با رفرش صفحه، این مجموعه از نو خالی می‌شود تا هشدارهای فعال دوباره نمایش داده شوند.
 function loadDismissedPurchaseNotices(){
-  try{
-    const saved=JSON.parse(sessionStorage.getItem(getDismissedStorageKey())||'[]');
-    dismissedPurchaseIds=new Set(Array.isArray(saved)?saved.map(String):[]);
-  }catch(e){dismissedPurchaseIds=new Set()}
+  dismissedPurchaseIds=new Set();
 }
 
 function saveDismissedPurchaseNotices(){
-  try{sessionStorage.setItem(getDismissedStorageKey(),JSON.stringify([...dismissedPurchaseIds]))}
-  catch(e){console.log('ذخیره وضعیت اعلان‌ها انجام نشد')}
+  // عمداً در sessionStorage ذخیره نمی‌کنیم؛ رفرش باید هشدار فعال را دوباره نشان دهد.
 }
 
 function createRequestId(){
@@ -1595,23 +1626,17 @@ async function sendToServer(payload){
   }
 }
 
-/* تنظیم گام موجودی */
-function setStockStep(){
+/* تنظیم گام موجودی از فهرست کشویی منو */
+function setStockStep(selected){
   const options=[0.01,0.1,0.5,1,5,10,50,100];
-  const selected=prompt('مقدار افزایش و کاهش را وارد کن:\n0.01 ، 0.1 ، 0.5 ، 1 ، 5 ، 10 ، 50 ، 100',String(stockStep));
-  if(selected===null)return;
-
-  const value=Number(selected.trim());
-  if(!options.includes(value)){
-    showToast('عدد انتخاب‌شده معتبر نیست');
-    return;
-  }
-
+  const value=Number(selected);
+  if(!options.includes(value))return;
   stockStep=value;
-  localStorage.setItem('lab_stock_step',String(value));
-  showToast('مقدار افزایش و کاهش تغییر کرد');
+  try{localStorage.setItem('lab_stock_step',String(value));}catch(e){}
+  const selector=document.getElementById('stockStepSelect');
+  if(selector)selector.value=String(value);
+  showToast('مقدار افزایش و کاهش روی '+value+' تنظیم شد');
 }
-
 function escapeHTML(value){
   return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
 }
